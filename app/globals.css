@@ -438,6 +438,10 @@ section {
   font-size: 15px;
   line-height: 1.95;
   letter-spacing: 0.025em;
+}
+
+.about-text .bio + .bio {
+  margin-top: 1.4em;
   color: rgba(29, 31, 34, 0.85);
   text-align: left;
 }

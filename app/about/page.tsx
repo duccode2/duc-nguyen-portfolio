@@ -15,19 +15,19 @@ export default function AboutPage() {
 
       <section className="about about-page">
         <div className="about-text">
-          <p className="bio">
-            {about.bio.map((seg, i) =>
-              seg.href ? (
-                <a key={i} href={seg.href} target="_blank" rel="noreferrer" className="bio-link">
+          {about.bio.map((seg, i) =>
+            seg.href ? (
+              <p key={i} className="bio">
+                <a href={seg.href} target="_blank" rel="noreferrer" className="bio-link">
                   <T value={seg.text} />
                 </a>
-              ) : (
-                <span key={i}>
-                  <T value={seg.text} />
-                </span>
-              )
-            )}
-          </p>
+              </p>
+            ) : (
+              <p key={i} className="bio">
+                <T value={seg.text} />
+              </p>
+            )
+          )}
         </div>
         <div className="headshot">
           <Image
