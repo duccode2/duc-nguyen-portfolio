@@ -1,6 +1,6 @@
-This is the personal portfolio site for Ngoc Dang, modeled on [matthewyu.dev](https://matthewyu.dev). It is built with [Next.js](https://nextjs.org) (App Router), TypeScript, and Tailwind CSS.
+This is the personal portfolio site for Ngoc Dang, modeled structurally and visually on [matthewyu.dev](https://matthewyu.dev) — the same components, routes, animations, and hand-written CSS (no Tailwind), with all content genericized. It is built with [Next.js](https://nextjs.org) (App Router) and TypeScript.
 
-Content throughout the site is currently placeholder and will be replaced with real copy, project details, and links.
+Content throughout the site — bio, project write-ups, and every image — is currently placeholder and will be replaced with real copy, project details, and links before publishing.
 
 ## Getting Started
 
