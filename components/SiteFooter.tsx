@@ -1,12 +1,22 @@
 import Link from "next/link";
+import { T } from "@/components/T";
 import { site, about } from "@/content/content";
 
 // Michelle-style footer: hairline rule, © line left, two link columns right
 // (contact + site). Dark pages restyle automatically via the CSS variables.
+// Real content adds two more lines beneath the (bilingual) tagline: a plain
+// expertise line and a stylized all-caps copyright line — both identical in
+// either language, so they render as plain strings, not <T>.
 export default function SiteFooter() {
   return (
     <footer className="site-foot">
-      <p className="site-foot-c">{site.footer}</p>
+      <div className="site-foot-lines">
+        <p className="site-foot-c">
+          <T value={site.footer} />
+        </p>
+        <p className="site-foot-c site-foot-expertise">{site.footerExpertise}</p>
+        <p className="site-foot-c site-foot-copyright">{site.footerCopyright}</p>
+      </div>
       <nav className="site-foot-cols" aria-label="footer">
         <div>
           {about.socials.map((s) => (
