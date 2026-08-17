@@ -261,6 +261,43 @@ section {
   color: var(--ink);
 }
 
+/* EN / VI language toggle — sits in the nav row like the other links,
+   reusing the same soft/ink color pair and hover transition */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lang-toggle button {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  color: var(--ink-soft);
+  font: inherit;
+  letter-spacing: inherit;
+  transition: color 0.2s;
+}
+
+.lang-toggle button:hover {
+  color: var(--ink);
+}
+
+.lang-toggle button.active {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lang-toggle-sep {
+  color: var(--ink-soft);
+  opacity: 0.6;
+}
+
 /* work ▾ dropdown — CSS only (hover + focus-within for touch) */
 .menu {
   position: relative;
@@ -346,6 +383,15 @@ section {
     margin-left: 0;
     padding-left: 2px;
     flex: none; /* never squeeze the icons into each other */
+  }
+  .lang-toggle button {
+    position: relative;
+    padding: 8px 2px;
+  }
+  .lang-toggle button::after {
+    content: "";
+    position: absolute;
+    inset: -6px -4px;
   }
   .top .icon-btn {
     position: relative;
@@ -1847,10 +1893,29 @@ main.dark .inspo {
   border-top: 1px solid var(--hairline);
 }
 
+.site-foot-lines {
+  display: grid;
+  gap: var(--s-3);
+  max-width: 46ch;
+}
+
 .site-foot-c {
   font-size: 13px;
   letter-spacing: 0.02em;
   color: var(--ink);
+}
+
+.site-foot-expertise {
+  font-size: 12px;
+  letter-spacing: var(--track-caps);
+  color: var(--ink-soft);
+}
+
+.site-foot-copyright {
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
 
 .site-foot-cols {

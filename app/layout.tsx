@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Jost } from "next/font/google";
+import { LangProvider } from "@/components/LangProvider";
 import "./globals.css";
 
 // Free geometric sans standing in for the reference site's self-hosted
@@ -13,9 +14,12 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
-  title: "Ngoc Dang",
-  description: "personal portfolio",
-  openGraph: { title: "Ngoc Dang", description: "personal portfolio" },
+  title: "Duc Nguyen",
+  description: "Personal portfolio of Nguyen Dinh Duc — Brand Marketing & Integrated Communications Lead.",
+  openGraph: {
+    title: "Duc Nguyen",
+    description: "Personal portfolio of Nguyen Dinh Duc — Brand Marketing & Integrated Communications Lead.",
+  },
 };
 
 export default function RootLayout({
@@ -30,7 +34,10 @@ export default function RootLayout({
         <a href="#main" className="skip-link">
           skip to content
         </a>
-        {children}
+        {/* a client provider can wrap children inside this otherwise-server
+            RootLayout without converting RootLayout itself to a client
+            component — see components/LangProvider.tsx */}
+        <LangProvider>{children}</LangProvider>
       </body>
     </html>
   );

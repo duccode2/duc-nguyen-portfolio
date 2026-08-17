@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/Icons";
+import LangToggle from "@/components/LangToggle";
 import { site, about } from "@/content/content";
 
 // Shared fixed header: name left; nav + social links right. "work" scrolls
@@ -41,6 +42,7 @@ export default function SiteNav({
         <Link href="/inspiration" aria-current={active === "inspiration" ? "page" : undefined}>
           {site.nav.inspiration}
         </Link>
+        <LangToggle />
         <div className="top-socials">
           {about.socials.map((b) => (
             <a
