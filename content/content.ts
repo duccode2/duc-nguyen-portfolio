@@ -72,6 +72,91 @@ export const about = {
   ] as { type: "linkedin" | "email"; label: string; href: string }[],
 };
 
+// ---------- about: stats ----------
+export type Stat = { number: string; label: Bilingual };
+export const stats: Stat[] = [
+  { number: "6+", label: { en: "Years of experience", vi: "Năm kinh nghiệm" } },
+  { number: "30+", label: { en: "Brands collaborated with", vi: "Thương hiệu hợp tác" } },
+  { number: "4B+", label: { en: "Largest budget managed (VND)", vi: "Ngân sách lớn nhất (VNĐ)" } },
+  { number: "12", label: { en: "Largest team led", vi: "Quy mô team dẫn dắt" } },
+];
+
+// ---------- about: core capabilities ----------
+export const capabilitiesLabel: Bilingual = { en: "Core Capabilities", vi: "Năng lực cốt lõi" };
+export type CapabilityGroup = { title: Bilingual; items: Bilingual[] };
+export const capabilities: CapabilityGroup[] = [
+  {
+    title: { en: "Leadership & Team Management", vi: "Leadership & Team Management" },
+    items: [
+      { en: "Directly managed a 9-person Marketing team at Ladi Group", vi: "Quản lý trực tiếp team Marketing 9 người tại Ladi Group" },
+      { en: "Led a 12-person Brand Marketing and E-commerce team at Bell Home", vi: "Dẫn dắt team Brand Marketing và E-commerce 12 người tại Bell Home" },
+      { en: "Managed the Media & Online Content scope at UKG", vi: "Quản lý phạm vi Media & Online Content tại UKG" },
+      { en: "Assignment, onboarding, training, and performance review", vi: "Phân công, onboarding, đào tạo và đánh giá hiệu suất" },
+    ],
+  },
+  {
+    title: { en: "Planning & Budget Control", vi: "Planning & Budget Control" },
+    items: [
+      { en: "Annual / quarterly / monthly marketing planning", vi: "Kế hoạch marketing năm / quý / tháng" },
+      { en: "Full-funnel plans for existing and new products", vi: "Full-funnel plan cho sản phẩm cũ và mới" },
+      { en: "Building and controlling budget, cost, and ROI", vi: "Lập và kiểm soát ngân sách, chi phí, ROI" },
+      { en: "Product workflow & go-to-market strategy", vi: "Product workflow & go-to-market strategy" },
+    ],
+  },
+  {
+    title: { en: "Research & Growth", vi: "Research & Growth" },
+    items: [
+      { en: "Market and competitor research", vi: "Nghiên cứu thị trường và đối thủ" },
+      { en: "Customer behavior and sales data analysis", vi: "Phân tích hành vi khách hàng và dữ liệu bán hàng" },
+      { en: "Coordinating with Sales on revenue-driving programs", vi: "Phối hợp Sales xây chương trình thúc đẩy doanh số" },
+      { en: "E-commerce, social commerce, and campaign optimization", vi: "E-commerce, social commerce và tối ưu chiến dịch" },
+    ],
+  },
+  {
+    title: { en: "Integrated Execution", vi: "Integrated Execution" },
+    items: [
+      { en: "TVC, POSM, Billboard, Trade & Packaging", vi: "TVC, POSM, Billboard, Trade & Packaging" },
+      { en: "Distributor events and experiences for 100–500 guests", vi: "Sự kiện nhà phân phối và trải nghiệm 100–500 khách" },
+      { en: "Creative briefs, proposals, timelines, and results reporting", vi: "Creative brief, proposal, timeline và báo cáo kết quả" },
+      { en: "Coordinating with Sales, Design, Production, Media & Finance", vi: "Phối hợp Sales, Design, Production, Media & Finance" },
+    ],
+  },
+];
+
+// ---------- about: testimonials ----------
+export const testimonialsLabel: Bilingual = { en: "Testimonials", vi: "Đánh giá" };
+export type Testimonial = { quote: Bilingual; name: Bilingual; role: Bilingual };
+export const testimonials: Testimonial[] = [
+  {
+    quote: {
+      en: "Duc is a young marketer who combines strategic thinking with detailed execution ability. During his time at UKG, Duc demonstrated strong team management, the ability to run large campaigns, and a close focus on business results.",
+      vi: "Đức là một marketer trẻ có khả năng kết hợp giữa tư duy chiến lược và năng lực thực thi chi tiết. Trong quá trình làm việc tại UKG, Đức cho thấy khả năng quản lý đội nhóm, triển khai chiến dịch lớn và theo sát kết quả kinh doanh.",
+    },
+    name: { en: "Ms. Duong Hoai Thu", vi: "Ms. Dương Hoài Thu" },
+    role: { en: "Marketing Department Head · UKG", vi: "Trưởng Phòng Marketing · UKG" },
+  },
+  {
+    quote: {
+      en: "Working with Duc at Ladi Group, I valued his ability to grasp business goals quickly and his clear marketing direction. Duc didn't just build plans — he stayed close to execution, coordinated the team, and turned brand direction into real operations.",
+      vi: "Làm việc cùng Đức tại Ladi Group, tôi đánh giá cao khả năng nắm bắt mục tiêu kinh doanh nhanh và tư duy marketing có định hướng rõ ràng. Đức không chỉ xây dựng kế hoạch mà còn theo sát quá trình triển khai, phối hợp đội ngũ và đưa định hướng thương hiệu vào vận hành thực tế.",
+    },
+    name: { en: "Ms. Ngoc Dang", vi: "Ms. Ngọc Đặng" },
+    role: { en: "Chief Operating Officer · Ladi Group", vi: "Giám Đốc Vận Hành · Ladi Group" },
+  },
+];
+
+// ---------- brands worked with (home, between hero and projects) ----------
+// proper nouns — identical in both languages, so a plain string[] (no
+// Bilingual wrapper) is enough; only the section heading needs translation
+export const brandsLabel: Bilingual = { en: "Brands I've Worked With", vi: "Thương hiệu đã hợp tác" };
+export const brands: string[] = [
+  "Bellhome", "BIDV", "Colgate", "Cooken", "Coteccons", "Kalite", "Unie", "Hasuta",
+  "Himalaya", "KFC", "Keppel", "Kingsmen", "Louis Vuitton", "Lazada", "RedBull",
+  "Samsung", "Shopee", "TikTok", "UKG", "VPBank", "Vifon", "Vincom",
+  "Vinhomes Smart City", "Acecook", "Da Lat Hasfarm", "Hennessy", "Lotteria",
+  "Omachi", "Pho De Nhat", "Van Don", "VinFast", "Vinhomes",
+];
+
 // ---------- projects (order matches the home grid) ----------
 export type Project = {
   slug: string;
