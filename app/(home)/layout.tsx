@@ -8,7 +8,7 @@ import Reel from "@/components/Reel";
 import Sketchbook from "@/components/Sketchbook";
 import HeroDown from "@/components/HeroDown";
 import { T } from "@/components/T";
-import { site, about, homeRows, sketchbook } from "@/content/content";
+import { site, about, homeRows, sketchbook, brands, brandsLabel } from "@/content/content";
 
 // The home page IS this layout (Michelle Liu's pattern): project pages at
 // /work/[slug] render as `children` — a card over the page — so the
@@ -43,6 +43,14 @@ export default function HomeLayout({ children }: { children: React.ReactNode }) 
           <h1 className="hero-name">{site.name}</h1>
           <Sketchbook pages={sketchbook} />
           <HeroDown />
+        </section>
+
+        {/* ---------- brands: quiet text list, no logo assets exist ---------- */}
+        <section id="brands" className="brands">
+          <h2 className="section-label">
+            <T value={brandsLabel} />
+          </h2>
+          <p className="brands-list">{brands.join(" · ")}</p>
         </section>
 
         {/* ---------- projects: full-bleed grid of screen recordings ---------- */}
