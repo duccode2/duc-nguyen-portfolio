@@ -5,7 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import PolaroidStack from "@/components/PolaroidStack";
 import { photography } from "@/content/content";
 
-export const metadata: Metadata = { title: "Photography — Ngoc Dang" };
+export const metadata: Metadata = { title: "Photography — Duc Nguyen" };
 
 // Ongoing category: the polaroid stack as its own project page.
 export default function PhotographyPage() {

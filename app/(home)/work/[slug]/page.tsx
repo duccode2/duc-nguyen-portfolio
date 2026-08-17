@@ -17,7 +17,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const p = all().find((x) => x.slug === slug);
-  return { title: p ? `${p.title} — Ngoc Dang` : "Ngoc Dang" };
+  return { title: p ? `${p.title.en} — Duc Nguyen` : "Duc Nguyen" };
 }
 
 // Renders as a card over the home layout (which stays mounted beneath).

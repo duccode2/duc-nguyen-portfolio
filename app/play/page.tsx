@@ -4,9 +4,10 @@ import type { Metadata } from "next";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import Reel from "@/components/Reel";
+import { T } from "@/components/T";
 import { playSections } from "@/content/content";
 
-export const metadata: Metadata = { title: "Play — Ngoc Dang" };
+export const metadata: Metadata = { title: "Play — Duc Nguyen" };
 
 // Play, in categories: visual explorations and engineering. Static apps
 // live under /public/play and open directly; external sites open in a new
@@ -19,8 +20,10 @@ export default function PlayPage() {
       <SiteNav active="play" />
 
       {playSections.map((s) => (
-        <section key={s.label} className="play-section">
-          <h2 className="section-label">{s.label}</h2>
+        <section key={s.label.en} className="play-section">
+          <h2 className="section-label">
+            <T value={s.label} />
+          </h2>
           <div className="play-list">
             {s.cards.map((c) => {
               const external = c.href.startsWith("http");
@@ -37,8 +40,11 @@ export default function PlayPage() {
                       <Reel src={c.reel} poster={c.thumb} />
                     ) : (
                       <Image
+                        // alt stays English: this page is a Server Component
+                        // (no useLang() available) and the localized text is
+                        // already rendered visibly right below via <T>
                         src={c.thumb}
-                        alt={c.title}
+                        alt={c.title.en}
                         fill
                         quality={60}
                         sizes="(max-width: 700px) 92vw, 420px"
@@ -47,8 +53,12 @@ export default function PlayPage() {
                     )}
                   </div>
                   <div className="cap">
-                    <span className="t">{c.title}</span>
-                    <span className="n">{c.note}</span>
+                    <span className="t">
+                      <T value={c.title} />
+                    </span>
+                    <span className="n">
+                      <T value={c.note} />
+                    </span>
                   </div>
                 </Link>
               );

@@ -2,9 +2,10 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
+import { T } from "@/components/T";
 import { site, about } from "@/content/content";
 
-export const metadata: Metadata = { title: "About — Ngoc Dang" };
+export const metadata: Metadata = { title: "About — Duc Nguyen" };
 
 // About: the bio (left) with the headshot centered beside it.
 export default function AboutPage() {
@@ -18,10 +19,12 @@ export default function AboutPage() {
             {about.bio.map((seg, i) =>
               seg.href ? (
                 <a key={i} href={seg.href} target="_blank" rel="noreferrer" className="bio-link">
-                  {seg.text}
+                  <T value={seg.text} />
                 </a>
               ) : (
-                <span key={i}>{seg.text}</span>
+                <span key={i}>
+                  <T value={seg.text} />
+                </span>
               )
             )}
           </p>

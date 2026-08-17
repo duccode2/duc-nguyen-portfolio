@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { SketchPage } from "@/content/content";
+import { useLang } from "@/components/LangProvider";
+import { pickLang } from "@/components/T";
 
 // Sketchbook page-turn: each PNG is one full spread. Turning forward folds
 // the right half over the center spine (3D rotateY); its back face reveals
@@ -60,6 +62,11 @@ const Chevron = ({ dir }: { dir: "left" | "right" }) => (
 );
 
 export default function Sketchbook({ pages }: { pages: SketchPage[] }) {
+  const { lang } = useLang();
+  // page titles are Bilingual; every consumer below needs a raw string
+  // (alt text, plain-text captions), so resolve through pickLang here
+  // rather than rendering a <T> leaf per usage.
+  const titleOf = (p: SketchPage) => pickLang(lang, p.title);
   const [current, setCurrent] = useState(0);
   const [flip, setFlip] = useState<Flip | null>(null);
   const idRef = useRef(0);
@@ -179,7 +186,7 @@ export default function Sketchbook({ pages }: { pages: SketchPage[] }) {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  const label = pages[flip ? flip.to : current].title;
+  const label = titleOf(pages[flip ? flip.to : current]);
 
   // motion-blur tier for the current riffle turn (maps to an SVG h-blur)
   const bell = intro && flip ? flip.bell ?? 0 : 0;
@@ -220,7 +227,7 @@ export default function Sketchbook({ pages }: { pages: SketchPage[] }) {
                 <Image
                   key={p.src}
                   src={p.src}
-                  alt={i === current ? p.title : ""}
+                  alt={i === current ? titleOf(p) : ""}
                   width={p.w}
                   height={p.h}
                   sizes="(max-width: 920px) 94vw, 860px"
@@ -237,7 +244,7 @@ export default function Sketchbook({ pages }: { pages: SketchPage[] }) {
               <div className="sb-full">
                 <Image
                   src={pages[current].src}
-                  alt={pages[current].title}
+                  alt={titleOf(pages[current])}
                   width={pages[current].w}
                   height={pages[current].h}
                   sizes="(max-width: 920px) 94vw, 860px"
@@ -334,7 +341,7 @@ export default function Sketchbook({ pages }: { pages: SketchPage[] }) {
       <div className="sb-captions">
         {flip && (
           <p className="sb-caption cap-out" key={`out-${flip.id}`}>
-            {pages[flip.from].title}
+            {titleOf(pages[flip.from])}
           </p>
         )}
         <p className="sb-caption" key={label}>

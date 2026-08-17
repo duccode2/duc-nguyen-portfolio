@@ -5,7 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import Spotlight from "@/components/Spotlight";
 import { inspiration } from "@/content/content";
 
-export const metadata: Metadata = { title: "Inspiration — Ngoc Dang" };
+export const metadata: Metadata = { title: "Inspiration — Duc Nguyen" };
 
 // A single full-bleed image. That's the whole page, on purpose.
 export default function InspirationPage() {

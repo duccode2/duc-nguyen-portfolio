@@ -5,7 +5,7 @@ import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import { art, artCV } from "@/content/content";
 
-export const metadata: Metadata = { title: "Visual Art — Ngoc Dang" };
+export const metadata: Metadata = { title: "Visual Art — Duc Nguyen" };
 
 // Ongoing category: the art gallery, an ongoing category under projects.
 export default function ArtPage() {

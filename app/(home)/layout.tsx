@@ -7,6 +7,7 @@ import SiteFooter from "@/components/SiteFooter";
 import Reel from "@/components/Reel";
 import Sketchbook from "@/components/Sketchbook";
 import HeroDown from "@/components/HeroDown";
+import { T } from "@/components/T";
 import { site, about, homeRows, sketchbook } from "@/content/content";
 
 // The home page IS this layout (Michelle Liu's pattern): project pages at
@@ -36,7 +37,9 @@ export default function HomeLayout({ children }: { children: React.ReactNode }) 
 
         {/* ---------- hero: fills the first screen ---------- */}
         <section id="sketchbook" className="hero">
-          <p className="hero-kicker">{about.eyebrow}</p>
+          <p className="hero-kicker">
+            <T value={about.eyebrow} />
+          </p>
           <h1 className="hero-name">{site.name}</h1>
           <Sketchbook pages={sketchbook} />
           <HeroDown />
@@ -65,9 +68,11 @@ export default function HomeLayout({ children }: { children: React.ReactNode }) 
                     )}
                   </span>
                   <span className="cap">
-                    <span className="t">{r.title}</span>
+                    <span className="t">
+                      <T value={r.title} />
+                    </span>
                     <span className="n">
-                      {r.year} · {r.tag}
+                      {r.year} · <T value={r.tag} />
                     </span>
                   </span>
                 </Link>
