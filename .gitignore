@@ -36,6 +36,14 @@ yarn-error.log*
 # vercel
 .vercel
 
+# netlify
+.netlify
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local-only originals kept outside public/ so re-processing never needs
+# re-asking for source files — not needed for the deployed site
+/_*-backup/
+/_*-original-backup/

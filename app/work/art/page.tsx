@@ -1,64 +1,32 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Metadata } from "next";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
-import { art, artCV } from "@/content/content";
+import SubProjectHub from "@/components/SubProjectHub";
+import { site, subProjects } from "@/content/content";
 
-export const metadata: Metadata = { title: "Visual Art — Duc Nguyen" };
+export const metadata: Metadata = { title: "Social Content — Duc Nguyen" };
 
-// Ongoing category: the art gallery, an ongoing category under projects.
+const channels = subProjects.filter((p) => p.parent === "art");
+
+// Hub: Social Content breaks down into 5 channel-specific sub-projects,
+// each with its own Overview / Vai trò / pages worked with / results /
+// featured posts (see /work/art/[channel]).
 export default function ArtPage() {
   return (
     <main id="main" className="page">
       <SiteNav active="play" />
 
       <Link href="/play" className="back">
-        ← play
+        ← {site.nav.play}
       </Link>
 
       <div className="proj-head">
-        <h1>Visual Art</h1>
-        <p className="meta">ongoing · mixed media</p>
+        <h1>{site.labels.art}</h1>
+        <p className="meta">Ongoing · Multi Social Media</p>
       </div>
 
-      <div className="masonry">
-        {art.map((p) => (
-          <div key={p.src} className="ph">
-            <Image
-              src={p.src}
-              alt="art"
-              width={p.w}
-              height={p.h}
-              quality={60}
-              sizes="(max-width: 640px) 46vw, 300px"
-            />
-          </div>
-        ))}
-      </div>
-
-      {/* ---------- CV ---------- */}
-      <section className="cv">
-        <h2 className="section-label">Exhibitions</h2>
-        <div className="cv-rows">
-          {artCV.exhibitions.map((e) => (
-            <p key={e.year + e.text} className="cv-row">
-              <span className="year">{e.year}</span>
-              <span className="text">{e.text}</span>
-            </p>
-          ))}
-        </div>
-
-        <h2 className="section-label">Published</h2>
-        <div className="cv-rows">
-          {artCV.published.map((e) => (
-            <p key={e.year + e.text} className="cv-row">
-              <span className="year">{e.year}</span>
-              <span className="text">{e.text}</span>
-            </p>
-          ))}
-        </div>
-      </section>
+      <SubProjectHub base="/work/art" items={channels} />
 
       <SiteFooter />
     </main>

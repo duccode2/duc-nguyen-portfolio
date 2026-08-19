@@ -41,7 +41,7 @@ export default function HomeLayout({ children }: { children: React.ReactNode }) 
             <T value={about.eyebrow} />
           </p>
           <h1 className="hero-name">{site.name}</h1>
-          <Sketchbook pages={sketchbook} />
+          <Sketchbook pages={sketchbook.map((p) => ({ ...p, reel: reelFor(p.slug) }))} />
           <HeroDown />
         </section>
 

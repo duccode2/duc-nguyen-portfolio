@@ -2,27 +2,31 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
-import PolaroidStack from "@/components/PolaroidStack";
-import { photography } from "@/content/content";
+import SubProjectHub from "@/components/SubProjectHub";
+import { site, subProjects } from "@/content/content";
 
-export const metadata: Metadata = { title: "Photography — Duc Nguyen" };
+export const metadata: Metadata = { title: "Media Production — Duc Nguyen" };
 
-// Ongoing category: the polaroid stack as its own project page.
+const formats = subProjects.filter((p) => p.parent === "photography");
+
+// Hub: Media Production breaks down into 3 format-specific sub-projects,
+// each with its own Overview / Vai trò / pages worked with / results /
+// featured posts (see /work/photography/[channel]).
 export default function PhotographyPage() {
   return (
     <main id="main" className="page">
       <SiteNav active="play" />
 
       <Link href="/play" className="back">
-        ← play
+        ← {site.nav.play}
       </Link>
 
       <div className="proj-head">
-        <h1>Photography</h1>
-        <p className="meta">ongoing · film + digital</p>
+        <h1>{site.labels.photography}</h1>
+        <p className="meta">Ongoing · Livestream Services + Media Production</p>
       </div>
 
-      <PolaroidStack photos={photography} />
+      <SubProjectHub base="/work/photography" items={formats} />
 
       <SiteFooter />
     </main>

@@ -3,12 +3,12 @@
    ============================================================ */
 
 :root {
-  --paper: #e6e9ed; /* cool light gray */
-  --ink: #1d1f22;
-  /* 0.68 alpha ≈ 5.5:1 on paper — AA for small text (0.55 sat at ~3.9:1) */
-  --ink-soft: rgba(29, 31, 34, 0.68);
-  --hairline: rgba(29, 31, 34, 0.14);
-  --ph: #d7dbe0; /* image placeholder (cool) */
+  --paper: #0b0b0d; /* near-black ground */
+  --ink: #f2f4f7;
+  /* 0.68 alpha keeps AA contrast for small text on the near-black ground */
+  --ink-soft: rgba(242, 244, 247, 0.68);
+  --hairline: rgba(242, 244, 247, 0.14);
+  --ph: #1c1e22; /* image placeholder (dark) */
   --font: var(--font-futura), "Futura", "Avenir Next", system-ui, sans-serif;
   /* one tracking scale for the whole site */
   --track-caps: 0.24em; /* small uppercase labels */
@@ -123,7 +123,7 @@ img {
 }
 
 ::selection {
-  background: rgba(29, 29, 31, 0.85);
+  background: rgba(242, 244, 247, 0.85);
   color: var(--paper);
 }
 
@@ -212,9 +212,9 @@ section {
      near-opaque gradient is what keeps the nav readable over text */
   background: linear-gradient(
     to bottom,
-    rgba(230, 233, 237, 0.97),
-    rgba(230, 233, 237, 0.9) 45%,
-    rgba(230, 233, 237, 0)
+    rgba(11, 11, 13, 0.97),
+    rgba(11, 11, 13, 0.9) 45%,
+    rgba(11, 11, 13, 0)
   );
   -webkit-backdrop-filter: blur(16px) saturate(0.9);
   backdrop-filter: blur(16px) saturate(0.9);
@@ -321,7 +321,7 @@ section {
 
 .menu .dropdown a {
   /* frosted glass panel, unaffected by the header fade */
-  background: rgba(238, 241, 244, 0.72);
+  background: rgba(18, 18, 22, 0.82);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border: 1px solid var(--hairline);
@@ -342,7 +342,7 @@ section {
 }
 
 .menu .dropdown a:hover {
-  background: #f4f6f8;
+  background: rgba(242, 244, 247, 0.08);
   color: var(--ink);
 }
 
@@ -442,12 +442,12 @@ section {
 
 .about-text .bio + .bio {
   margin-top: 1.4em;
-  color: rgba(29, 31, 34, 0.85);
+  color: rgba(242, 244, 247, 0.85);
   text-align: left;
 }
 
 .about .headshot {
-  width: clamp(96px, 14vw, 132px);
+  width: clamp(160px, 22vw, 240px);
   flex: none;
 }
 
@@ -471,7 +471,7 @@ section {
   font-weight: 500;
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: rgba(29, 29, 31, 0.25);
+  text-decoration-color: rgba(242, 244, 247, 0.25);
   text-underline-offset: 3px;
   transition: text-decoration-color 0.2s;
 }
@@ -525,7 +525,15 @@ section {
   gap: 16px;
   padding: 17px 2px;
   border-bottom: 1px solid var(--hairline);
-  transition: opacity 0.15s;
+  transition: opacity 0.15s, transform 260ms var(--ease-out-strong);
+}
+
+/* mouse only — the row lifts a hair off the list as its thumbnail
+   appears, so the pairing reads as one hover response instead of two */
+@media (hover: hover) and (pointer: fine) {
+  .row:hover {
+    transform: translateY(-3px);
+  }
 }
 
 /* hover preview thumbnail */
@@ -685,12 +693,17 @@ section {
   font-weight: 500; /* bold display (Futura Medium) */
   font-size: clamp(56px, 11vw, 118px);
   letter-spacing: var(--track-display);
-  color: #3d6ced;
+  color: #ff7a33;
   filter: blur(6px); /* pushed into the background, out of focus */
   text-align: center;
   line-height: 1;
   white-space: nowrap;
   margin-bottom: -0.52em; /* pull the book up over the name */
+  /* shifted up (transform, not the margin above) so more of the name
+     clears the book's top edge without moving the book itself — the
+     book's own vertical centering in the hero was tuned separately and
+     shouldn't shift just because the name behind it moves */
+  transform: translateY(clamp(-34px, -4.5vw, -18px));
   user-select: none;
   pointer-events: none;
 }
@@ -763,6 +776,9 @@ section {
   justify-content: center;
   gap: 0; /* carets hug the book */
   width: 100%;
+  /* projects the book's own cursor-following lean; the book keeps its own
+     (much shorter) perspective for the page-fold happening inside it */
+  perspective: 2400px;
 }
 
 /* phones: the book takes the whole screen width; carets float on top of
@@ -842,6 +858,12 @@ section {
   animation: sb-cap-out 0.35s ease both;
 }
 
+/* opacity is being driven per frame from the turn's own progress — the
+   keyframe fade would fight it (desktop only; mobile keeps .cap-out) */
+.sb-caption.live {
+  animation: none;
+}
+
 @keyframes sb-cap-in {
   from {
     opacity: 0;
@@ -860,21 +882,140 @@ section {
   min-width: 0;
   max-width: 780px;
   perspective: 2600px;
+  /* --rx/--ry/--lift are eased toward their targets from the same rAF
+     loop that drives the turn (see stepTilt in Sketchbook.tsx), including
+     the hover-triggered rise off the "desk". Deliberately NOT a CSS
+     transition: a transition here would smear every frame's tiny
+     correction and the book would lag behind the pointer. */
+  transform: translateY(calc(var(--lift, 0) * 1px)) rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg));
 }
 
-/* one soft shadow behind the whole book (pages carry no shadow of their
-   own, so nothing doubles up during a flip); sized to the book's footprint
-   inside the 1280x720 frames (~18-83% x, ~2-94% y) */
-.sb-book::before {
+/* the rounded, clipped box for the actual page content — kept separate
+   from .sb-book itself so the cast-shadow pool (a sibling, not a child of
+   this) can extend a little past its edges instead of being clipped by
+   the same box it's meant to sit behind */
+.sb-book-inner {
+  position: absolute;
+  inset: 0;
+  /* sharp at bottom-right on purpose — that's where the dog-ear corner
+     (.sb-book::after) sits, and a curled paper corner reads as a fold of
+     a SQUARE edge; a rounded corner peeking out from behind it looked
+     like two competing corner treatments fighting each other */
+  border-radius: 20px 20px 0 20px;
+  overflow: hidden;
+}
+
+/* mouse only — the book leans toward the cursor and its shadow deepens,
+   which says "this is a physical thing you can grab" before a visitor
+   ever tries it; touch has no hover state to carry this */
+@media (hover: hover) and (pointer: fine) {
+  .sb-book {
+    cursor: grab;
+  }
+  .sb-book:hover .sb-cast {
+    filter: brightness(1.15);
+  }
+  .sb-book:hover .sb-cast.ambient {
+    opacity: calc((1 - var(--shade, 0) * 0.42) * 1.2);
+  }
+  .sb-book:hover::after {
+    opacity: 0.95;
+    transform: translate(-1px, -1px);
+  }
+  .sb-book:active {
+    cursor: grabbing;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-book {
+    transform: none;
+  }
+}
+
+/* The book sits on a surface, so its shadow is a soft pool underneath —
+   three blobs at different sizes/blurs (wide-and-faint down to tight-and-
+   dark) read as one grounded shadow instead of a single flat blur. Our
+   page art is a full-bleed photo with no transparent margin of its own,
+   so unlike a shadow tucked behind an illustrated book, this one has to
+   bleed PAST the rounded content box (negative insets) to ever be seen —
+   mostly below it, where an overhead light would actually cast it. All
+   three ease off together while a leaf is in the air (--shade). */
+.sb-cast {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  transition: filter 380ms var(--ease-out-strong);
+}
+
+/* A DARK shadow (the reference's actual colors) is invisible here — the
+   hero background is already near-black (#0b0b0d), so "darker than the
+   surroundings" has nowhere left to go. Same grounding purpose, inverted
+   for a dark scene: a soft light pool, as if the book sits under its own
+   warm light source. This is what actually reads against black; the
+   literal rgba(dark) version of this rule was applying correctly the
+   whole time (verified via computed styles) and was still invisible. */
+.sb-cast.ambient {
+  left: -10%;
+  right: -10%;
+  top: 30%;
+  bottom: -22%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255, 200, 140, 0.22) 0%, rgba(255, 200, 140, 0.09) 45%, rgba(255, 200, 140, 0) 76%);
+  filter: blur(34px);
+  opacity: calc(1 - var(--shade, 0) * 0.42);
+}
+
+.sb-cast.contact {
+  left: -2%;
+  right: -2%;
+  top: 62%;
+  bottom: -11%;
+  background: radial-gradient(50% 46% at 50% 38%, rgba(255, 214, 170, 0.28) 0%, rgba(255, 214, 170, 0.1) 50%, rgba(255, 214, 170, 0) 80%);
+  filter: blur(16px);
+  opacity: calc(1 - var(--shade, 0) * 0.5);
+}
+
+.sb-cast.hair {
+  left: 6%;
+  right: 6%;
+  top: 82%;
+  bottom: -4%;
+  background: radial-gradient(50% 55% at 50% 25%, rgba(255, 224, 190, 0.3) 0%, rgba(255, 224, 190, 0) 78%);
+  filter: blur(6px);
+  opacity: calc(1 - var(--shade, 0) * 0.62);
+}
+
+/* A curled corner, bottom-right — the classic "there's more to turn"
+   affordance. Two triangles: a flat fold-line shadow underneath, and a
+   lit sliver on top standing in for the page's own back catching light
+   as it lifts. Purely decorative (no --turn dependency): it's a static
+   hint at rest, and eases up a hair further on hover alongside the tilt. */
+.sb-book::after {
   content: "";
   position: absolute;
-  left: 21%;
-  right: 19%;
-  top: 9%;
-  bottom: 3%;
-  border-radius: 18px;
-  background: rgba(20, 22, 30, 0.15);
-  filter: blur(28px);
+  right: 0;
+  bottom: 0;
+  width: 46px;
+  height: 46px;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0.92;
+  filter: drop-shadow(-2px -2px 6px rgba(0, 0, 0, 0.45));
+  transition: opacity 300ms var(--ease-out-strong), transform 300ms var(--ease-out-strong);
+  background: linear-gradient(
+      135deg,
+      transparent 0 50%,
+      rgba(0, 0, 0, 0.5) 50%,
+      rgba(0, 0, 0, 0.08) 64%,
+      transparent 80%
+    ),
+    linear-gradient(-45deg, rgba(255, 250, 240, 0.98) 0 47%, rgba(205, 196, 176, 0.75) 47% 50%, transparent 50.5%);
+}
+
+@media (max-width: 640px) {
+  .sb-book::after {
+    display: none; /* the mobile flap already reads as physically turnable */
+  }
 }
 
 .sb-full {
@@ -882,9 +1023,17 @@ section {
   inset: 0;
 }
 
-.sb-full img {
+/* NEVER size these off the bitmap's own ratio (height:auto). next/image
+   serves whatever srcset variant it has cached for this URL, and if the
+   file behind that URL was re-cropped the old variant still arrives with
+   the OLD aspect ratio — which then dictated layout and hung a slab of
+   image past the bottom of the book. Pinning to the book's box and
+   letting object-fit do the cropping makes the layout immune to that. */
+.sb-full img,
+.sb-full video {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
 
@@ -895,7 +1044,8 @@ section {
   top: 0;
   left: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* static halves shown while a page is folding — clip horizontally only,
@@ -917,10 +1067,14 @@ section {
   left: 50%;
 }
 
+/* width:200% of a half == exactly the book's width, height:100% == exactly
+   its height, so the pair tiles the book no matter what ratio the decoded
+   bitmap happens to have (see the note on .sb-full img above) */
 .sb-half-img {
   width: 200%;
   max-width: none;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
 
@@ -954,53 +1108,204 @@ section {
   }
 }
 
-/* the half-page that folds over the center spine */
-.sb-flap {
+/* ---- the turning leaf: nested strips forming a curved surface ----
+   The whole leaf swings as ONE rotation on .sb-curl (--tt), and the curve
+   comes from each nested strip adding a small constant --td on top of its
+   parent's — so the sheet fans out around the swing angle by +/-BETA
+   rather than being smeared across a fixed 0..180deg spread. Because JS
+   scales that spread by sin(pi*t), the leaf is genuinely FLAT at both ends
+   of a turn and most curved halfway through, the way paper behaves.
+   (Every value here is written per frame from Sketchbook.tsx's spring
+   loop; a CSS transition on a registered custom property measured out to
+   firing transitionend near-instantly across this many nested elements.) */
+.sb-curl {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 50%;
   transform-style: preserve-3d;
-  animation: 0.85s cubic-bezier(0.42, 0.05, 0.25, 1) forwards;
-  will-change: transform;
   z-index: 5;
 }
 
-.sb-flap.next {
+.sb-curl.next {
   left: 50%;
   transform-origin: left center;
-  animation-name: sb-fold-next;
+  transform: rotateY(calc(var(--tt, 0) * -1deg));
 }
 
-.sb-flap.prev {
+.sb-curl.prev {
   left: 0;
   transform-origin: right center;
-  animation-name: sb-fold-prev;
+  transform: rotateY(calc(var(--tt, 0) * 1deg));
 }
 
-@keyframes sb-fold-next {
-  to {
-    transform: rotateY(-180deg);
-  }
+.sb-strip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
-@keyframes sb-fold-prev {
-  to {
-    transform: rotateY(180deg);
-  }
+.sb-curl.next > .sb-strip {
+  left: 0;
 }
 
-.sb-face {
+.sb-curl.prev > .sb-strip {
+  right: 0;
+  left: auto;
+}
+
+/* every strip after the root is nested one level deeper — chaining it to
+   the outer edge of its parent's (already-rotated) local space is what
+   makes the strips read as one continuous, bending sheet. The chain runs
+   away from the spine, so `prev` chains LEFT (right:100%), not right. */
+.sb-curl.next .sb-strip {
+  transform-origin: left center;
+}
+
+.sb-curl.prev .sb-strip {
+  transform-origin: right center;
+}
+
+.sb-curl.next .sb-strip .sb-strip {
+  left: 100%;
+  transform: rotateY(calc(var(--td, 0) * 1deg));
+}
+
+.sb-curl.prev .sb-strip .sb-strip {
+  right: 100%;
+  left: auto;
+  transform: rotateY(calc(var(--td, 0) * -1deg));
+}
+
+/* Per-strip lighting. --a1/--a2/--lit are recomputed every frame from how
+   squarely each strip faces the viewer, so .sb-sh darkens the parts of
+   the sheet turning away and .sb-gl is the sheen the curve catches — this
+   is what separates "curved paper" from "a flat image being rotated". */
+.sb-strip-face .sb-sh,
+.sb-strip-face .sb-gl {
   position: absolute;
   inset: 0;
-  overflow-x: clip;
-  overflow-y: visible;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  pointer-events: none;
 }
 
-.sb-face.back {
+.sb-curl.next .sb-strip-face.front .sb-sh,
+.sb-curl.prev .sb-strip-face.back .sb-sh {
+  background: linear-gradient(90deg, rgba(6, 7, 12, var(--a1, 0)), rgba(6, 7, 12, var(--a2, 0)));
+}
+
+.sb-curl.next .sb-strip-face.back .sb-sh,
+.sb-curl.prev .sb-strip-face.front .sb-sh {
+  background: linear-gradient(90deg, rgba(6, 7, 12, var(--a2, 0)), rgba(6, 7, 12, var(--a1, 0)));
+}
+
+.sb-strip-face .sb-gl {
+  background: #fff6e8;
+  opacity: calc(var(--shade, 0) * var(--lit, 1) * var(--lit, 1) * 0.14);
+}
+
+/* The leaf's free edge. A lit hairline down the outermost strip is what
+   sells the sheet as a solid object with thickness rather than a decal
+   sliding over the page — it only shows while the leaf is off the page
+   (--shade), so a landed spread stays perfectly clean. */
+.sb-strip-edge::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  pointer-events: none;
+  opacity: calc(var(--shade, 0) * 0.9);
+  z-index: 2;
+}
+
+.sb-curl.next .sb-strip-edge::after {
+  right: 0;
+  background: linear-gradient(90deg, rgba(255, 250, 240, 0), rgba(255, 250, 240, 0.85));
+  box-shadow: 2px 0 10px rgba(8, 9, 14, 0.5);
+}
+
+.sb-curl.prev .sb-strip-edge::after {
+  left: 0;
+  background: linear-gradient(270deg, rgba(255, 250, 240, 0), rgba(255, 250, 240, 0.85));
+  box-shadow: -2px 0 10px rgba(8, 9, 14, 0.5);
+}
+
+/* the shadow the lifting leaf throws down into the gutter it came from —
+   fades in with the lift and back out as the page lands flat */
+.sb-gutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24%;
+  z-index: 4;
+  pointer-events: none;
+  opacity: calc(var(--shade, 0) * 0.6);
+}
+
+.sb-gutter.left {
+  right: 50%;
+  background: linear-gradient(270deg, rgba(4, 5, 9, 0.5), rgba(4, 5, 9, 0) 84%);
+}
+
+.sb-gutter.right {
+  left: 50%;
+  background: linear-gradient(90deg, rgba(4, 5, 9, 0.42), rgba(4, 5, 9, 0) 84%);
+}
+
+/* Sized with an explicit width/height rather than `inset: 0`. The .back
+   face carries a rotateY(180deg), and in this preserve-3d subtree Chrome
+   resolved its bottom inset against the wrong box — the back face came
+   out 385px tall inside a 422px strip, so the turning leaf fell ~36px
+   short of the book's bottom edge and the page underneath showed through
+   as a rectangle along the bottom of the spread. The front face, with no
+   transform of its own, measured correctly the whole time. */
+.sb-strip-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* the slice inside does the clipping (and deliberately overhangs its
+     strip by BLEED px — see .sb-strip-clip below), so this must not clip */
+  overflow: visible;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.sb-strip-face.back {
   transform: rotateY(180deg);
+}
+
+.sb-strip-clip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  display: block;
+}
+
+/* the slice is a hair wider than its strip (see BLEED in Sketchbook.tsx)
+   so neighbouring rotated planes overlap instead of showing a hairline at
+   the join — anchor that overflow on the side the chain grows away from */
+.sb-curl.prev .sb-strip-clip {
+  left: auto;
+  right: 0;
+}
+
+/* the clip is top:0/bottom:0 on its strip, i.e. exactly the book's height,
+   so height:100% + cover pins the slice to the book box the same way the
+   halves are pinned — the inline `width`/`left` still choose the slice */
+.sb-strip-img {
+  position: absolute;
+  top: 0;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* cache-warmer only: the stacked spreads must fetch+decode but contribute
@@ -1015,6 +1320,66 @@ section {
   overflow: hidden;
   visibility: hidden;
   pointer-events: none;
+}
+
+/* hover info card: name / year / role / category for the page under the
+   pointer, desktop-only (see Sketchbook.tsx — hidden on touch and mid-turn).
+   Positioned at (0,0) on purpose — Sketchbook writes its actual position as
+   a translate() on every pointermove, so re-rendering the card never has to
+   fight that: only `top`/`left` here would need transform, and this owns
+   neither. */
+.sb-info {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  display: grid;
+  gap: 3px;
+  min-width: 180px;
+  max-width: 240px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  background: rgba(15, 15, 17, 0.88);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: var(--ink, #f2f4f7);
+  pointer-events: none;
+  animation: sb-info-in 0.15s ease both;
+}
+
+.sb-info-kicker {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: var(--track-caps, 0.08em);
+  text-transform: uppercase;
+  color: var(--ink-soft, rgba(242, 244, 247, 0.6));
+}
+
+.sb-info-title {
+  margin: 1px 0 3px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.25;
+}
+
+.sb-info-meta {
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0;
+  color: var(--ink-soft, rgba(242, 244, 247, 0.68));
+}
+
+@keyframes sb-info-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .sb-info {
+    display: none;
+  }
 }
 
 /* tap zones over the book: left third = back, rest = forward */
@@ -1307,8 +1672,8 @@ main.dark .inspo {
 .viewer-face {
   position: absolute;
   inset: 0;
-  backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .viewer-face.back {
@@ -1404,7 +1769,7 @@ main.dark .inspo {
   font-size: 15.5px;
   line-height: 1.75;
   letter-spacing: 0.02em;
-  color: rgba(29, 29, 31, 0.82);
+  color: rgba(242, 244, 247, 0.82);
   margin-bottom: clamp(40px, 7vh, 80px);
 }
 
@@ -1535,6 +1900,28 @@ main.dark .inspo {
   transform: scale(0.98);
 }
 
+/* mouse only — the whole card rises a touch and its shot gains a deeper
+   shadow, so a project reads as a physical thing lifting off the page
+   before a visitor ever clicks it */
+@media (hover: hover) and (pointer: fine) {
+  .work-card,
+  .play-card {
+    transition: transform 220ms var(--ease-out-strong);
+  }
+  .work-card:hover,
+  .play-card:hover {
+    transform: translateY(-6px);
+  }
+  .work-card:hover .shot,
+  .play-card:hover .thumb {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12), 0 20px 40px rgba(0, 0, 0, 0.16);
+  }
+}
+
+.work-card .shot {
+  transition: box-shadow 220ms var(--ease-out-strong);
+}
+
 .work-card .cap {
   display: flex;
   justify-content: space-between;
@@ -1642,7 +2029,7 @@ main.dark .inspo {
    and started/ended clear of the corner curves */
 .pmodal-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(29, 31, 34, 0.24) transparent;
+  scrollbar-color: rgba(242, 244, 247, 0.24) transparent;
 }
 
 .pmodal-scroll::-webkit-scrollbar {
@@ -1655,14 +2042,14 @@ main.dark .inspo {
 }
 
 .pmodal-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(29, 31, 34, 0.24);
+  background-color: rgba(242, 244, 247, 0.24);
   border-radius: 999px;
   border: 3px solid transparent;
   background-clip: content-box;
 }
 
 .pmodal-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(29, 31, 34, 0.4);
+  background-color: rgba(242, 244, 247, 0.4);
 }
 
 /* full screen is one button away */
@@ -1779,7 +2166,7 @@ main.dark .inspo {
   font-size: 15.5px;
   line-height: 1.75;
   letter-spacing: 0.02em;
-  color: rgba(29, 29, 31, 0.82);
+  color: rgba(242, 244, 247, 0.82);
   max-width: 62ch;
 }
 
@@ -1828,6 +2215,7 @@ main.dark .inspo {
   border-radius: 12px;
   background: var(--ph);
   box-shadow: 0 1px 2px rgba(20, 22, 30, 0.05), 0 12px 32px rgba(20, 22, 30, 0.08);
+  transition: box-shadow 220ms var(--ease-out-strong);
 }
 
 .play-card .thumb img,
@@ -1887,6 +2275,409 @@ main.dark .inspo {
   letter-spacing: var(--track-nav);
   font-size: 12.5px;
   padding-top: 1px;
+}
+
+/* sub-project detail pages (Social Content channels, Media Production
+   formats): a plain-paragraph variant of .cv-row for lists that don't
+   need the year column — pages worked with, results, featured posts */
+.proj-overview {
+  max-width: 640px;
+  margin-bottom: clamp(32px, 6vh, 64px);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.cv-row-simple {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cv-row-simple.placeholder {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+a.cv-row-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--ink-soft);
+}
+
+a.cv-row-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- Event Management: overview skills + case study detail ---------- */
+
+.skill-list {
+  display: grid;
+  gap: var(--s-3);
+  max-width: 480px;
+  margin: var(--s-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.skill-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.event-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: var(--s-3);
+}
+
+.event-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .event-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.event-info {
+  display: grid;
+  gap: clamp(28px, 4vh, 44px);
+}
+
+.event-field h3 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 var(--s-3);
+}
+
+.event-field p,
+.event-field li {
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.event-field ul {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding-left: 18px;
+}
+
+.event-gallery {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.event-gallery figure {
+  margin: 0;
+}
+
+.event-gallery .ph {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(20, 22, 30, 0.05), 0 12px 32px rgba(20, 22, 30, 0.08);
+}
+
+.event-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.event-gallery figcaption {
+  margin-top: var(--s-2);
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: var(--track-nav);
+}
+
+/* Social Content / Media Production sub-project galleries and Ads
+   case-study galleries — same grid card as .event-gallery, no caption. */
+.sub-gallery,
+.ads-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--s-5);
+  margin-top: clamp(28px, 4vh, 48px);
+}
+
+.sub-gallery .ph,
+.ads-gallery .ph {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(20, 22, 30, 0.05), 0 12px 32px rgba(20, 22, 30, 0.08);
+}
+
+.sub-gallery img,
+.ads-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Named client case cards (e.g. Content Facebook's per-brand breakdown):
+   same grid + card shell as .sub-gallery, plus a short text block. */
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--s-5);
+  margin-top: clamp(28px, 4vh, 48px);
+}
+
+.case-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  transition: transform 0.2s ease;
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .case-card:hover {
+    transform: translateY(-6px);
+  }
+  .case-card:hover .ph {
+    box-shadow: 0 4px 10px rgba(20, 22, 30, 0.08), 0 20px 44px rgba(20, 22, 30, 0.14);
+  }
+}
+
+.case-card .ph {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(20, 22, 30, 0.05), 0 12px 32px rgba(20, 22, 30, 0.08);
+  transition: box-shadow 0.2s ease;
+}
+
+.case-card .ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.case-client {
+  margin: var(--s-1) 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.case-role {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: var(--track-nav);
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.case-brief {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---------- Digital Ads / Performance: case-study sections ---------- */
+
+.ads-section {
+  margin-top: clamp(40px, 6vh, 72px);
+}
+
+.ads-section:first-of-type {
+  margin-top: clamp(32px, 5vh, 56px);
+}
+
+.ads-section > .section-label {
+  margin-bottom: var(--s-5);
+}
+
+.ads-bullets {
+  display: grid;
+  gap: var(--s-3);
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 640px;
+}
+
+.ads-bullets li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.ads-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+/* metrics table: a real bordered grid, COLS metrics per row (label over
+   value per cell) rather than one metric per row — a 12-17 metric case
+   collapses to 4-6 rows instead of a long vertical list */
+.ads-table {
+  width: 100%;
+  max-width: 620px;
+  margin-top: var(--s-4);
+  border-collapse: collapse;
+  border: 1px solid var(--hairline);
+  font-size: 13px;
+}
+
+.ads-table td {
+  border: 1px solid var(--hairline);
+  padding: var(--s-3) var(--s-4);
+  text-align: left;
+  vertical-align: top;
+  width: 33.34%;
+}
+
+.ads-table-pad {
+  border-color: transparent !important;
+}
+
+.ads-table .k {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+.ads-table .v {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .ads-table td {
+    padding: var(--s-3);
+  }
+  .ads-table .v {
+    font-size: 13.5px;
+  }
+}
+
+.ads-table td {
+  font-weight: 600;
+  text-align: right;
+}
+
+.ads-group {
+  margin-top: clamp(24px, 3.5vh, 36px);
+}
+
+.ads-group:first-child {
+  margin-top: 0;
+}
+
+.ads-group-name {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: var(--s-4);
+}
+
+/* funnel: each stage is a big value + label, joined by a thin connector */
+.ads-funnel {
+  display: grid;
+  gap: 0;
+  max-width: 460px;
+}
+
+.ads-funnel-stage {
+  position: relative;
+  padding: var(--s-4) 0 var(--s-4) 28px;
+}
+
+.ads-funnel-stage::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--hairline);
+}
+
+.ads-funnel-stage:first-child::before {
+  top: 50%;
+}
+
+.ads-funnel-stage:last-child::before {
+  bottom: 50%;
+}
+
+.ads-funnel-stage::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.ads-funnel-value {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ads-funnel-label {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.ads-funnel-note {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 4px;
 }
 
 /* about on its own page: vertically settled, not glued to the header */
@@ -1960,7 +2751,7 @@ main.dark .inspo {
   padding-left: 1.1em;
   font-size: 14.5px;
   line-height: 1.6;
-  color: rgba(29, 29, 31, 0.85);
+  color: rgba(242, 244, 247, 0.85);
 }
 
 @media (max-width: 640px) {

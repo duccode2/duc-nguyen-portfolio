@@ -14,7 +14,18 @@ const nextConfig: NextConfig = {
   // optimizer (the default TTL re-transforms far too often)
   images: {
     formats: ["image/avif", "image/webp"],
+    // 31 days. NOTE: the optimizer keys its cache on the image URL, not on
+    // the file's contents — so REPLACING a file in public/ without renaming
+    // it keeps serving the old optimized variants (in dev these live in
+    // .next/dev/cache/images, NOT .next/cache/images). After swapping any
+    // photo in place, delete that folder and restart, or the site will keep
+    // showing the previous crop.
     minimumCacheTTL: 2678400,
+    // every quality value actually passed to next/image in this project:
+    // 75 is the default (unset quality prop), 60 is hub-card thumbnails,
+    // 50 is the Sketchbook's mobile variant — Next 16 rejects any value
+    // not listed here, which was silently degrading those three call sites
+    qualities: [50, 60, 75],
     // every placeholder asset in this project is a locally-generated,
     // script-free SVG — next/image blocks SVG sources by default (they can
     // carry inline scripts), so allow them explicitly with a strict CSP

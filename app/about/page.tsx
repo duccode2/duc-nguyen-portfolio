@@ -43,7 +43,7 @@ export default function AboutPage() {
             alt={site.name}
             width={about.headshot.w}
             height={about.headshot.h}
-            sizes="(max-width: 560px) 96px, 132px"
+            sizes="240px"
           />
         </div>
       </section>

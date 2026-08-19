@@ -1,46 +1,706 @@
 {
-"/headshot.svg": [990,1391]
-,"/inspiration.svg": [2400,1500]
-,"/art/art-01.svg": [1600,1137]
-,"/art/art-02.svg": [1179,1600]
-,"/art/art-03.svg": [898,1600]
-,"/art/art-04.svg": [1600,724]
-,"/art/art-05.svg": [1037,1600]
-,"/art/art-06.svg": [1600,1052]
-,"/photography/photo-01.svg": [1200,1600]
-,"/photography/photo-02.svg": [1200,1600]
-,"/photography/photo-03.svg": [1200,1600]
-,"/photography/photo-04.svg": [1200,1600]
-,"/photography/photo-05.svg": [1200,1600]
-,"/photography/photo-06.svg": [1200,1600]
-,"/work/sketchbook/wolfoo-bellhome.svg": [1280,720]
-,"/work/sketchbook/ladi-group.svg": [1280,720]
-,"/work/sketchbook/kalite-kl530.svg": [1280,720]
-,"/work/sketchbook/cooken-agency.svg": [1280,720]
-,"/work/projects/wolfoo-bellhome/01.svg": [1600,900]
-,"/work/projects/wolfoo-bellhome/02.svg": [1600,900]
-,"/work/projects/wolfoo-bellhome/03.svg": [1600,900]
-,"/work/projects/wolfoo-bellhome/04.svg": [1600,900]
-,"/work/projects/wolfoo-bellhome/05.svg": [1600,900]
-,"/work/projects/ladi-group/01.svg": [1600,900]
-,"/work/projects/ladi-group/02.svg": [1600,900]
-,"/work/projects/ladi-group/03.svg": [1600,900]
-,"/work/projects/ladi-group/04.svg": [1600,900]
-,"/work/projects/ladi-group/05.svg": [1600,900]
-,"/work/projects/kalite-kl530/01.svg": [1600,900]
-,"/work/projects/kalite-kl530/02.svg": [1600,900]
-,"/work/projects/kalite-kl530/03.svg": [1600,900]
-,"/work/projects/kalite-kl530/04.svg": [1600,900]
-,"/work/projects/kalite-kl530/05.svg": [1600,900]
-,"/work/projects/cooken-agency/01.svg": [1600,900]
-,"/work/projects/cooken-agency/02.svg": [1600,900]
-,"/work/projects/cooken-agency/03.svg": [1600,900]
-,"/work/projects/cooken-agency/04.svg": [1600,900]
-,"/work/projects/cooken-agency/05.svg": [1600,900]
-,"/work/play/vinfast-emobility/01.svg": [1200,800]
-,"/work/play/pho-de-nhat/01.svg": [1200,800]
-,"/work/play/dalat-hasfarm/01.svg": [1200,800]
-,"/work/play/lazada-sale-video/01.svg": [1200,800]
-,"/work/play/van-don-sea-village/01.svg": [1200,800]
-,"/work/play/catier-pet-food/01.svg": [1200,800]
+  "/photos/01-headshot/01-headshot.webp": [
+    1023,
+    1537
+  ],
+  "/photos/02-hero-sketchbook/01-wolfoo-bellhome.webp": [
+    1280,
+    720
+  ],
+  "/photos/02-hero-sketchbook/02-ladi-group.webp": [
+    1280,
+    720
+  ],
+  "/photos/02-hero-sketchbook/03-kalite-kl530.webp": [
+    1280,
+    720
+  ],
+  "/photos/02-hero-sketchbook/04-cooken-agency.webp": [
+    1280,
+    720
+  ],
+  "/photos/03-selected-works/01-wolfoo-bellhome/01.webp": [
+    2000,
+    2000
+  ],
+  "/photos/03-selected-works/01-wolfoo-bellhome/02.webp": [
+    2000,
+    2000
+  ],
+  "/photos/03-selected-works/01-wolfoo-bellhome/03.webp": [
+    2000,
+    2000
+  ],
+  "/photos/03-selected-works/01-wolfoo-bellhome/04.webp": [
+    2000,
+    2000
+  ],
+  "/photos/03-selected-works/01-wolfoo-bellhome/05.webp": [
+    1280,
+    854
+  ],
+  "/photos/03-selected-works/02-ladi-group/01.webp": [
+    1448,
+    1086
+  ],
+  "/photos/03-selected-works/02-ladi-group/02.webp": [
+    698,
+    562
+  ],
+  "/photos/03-selected-works/02-ladi-group/03.webp": [
+    1024,
+    1536
+  ],
+  "/photos/03-selected-works/02-ladi-group/04.webp": [
+    1058,
+    1586
+  ],
+  "/photos/03-selected-works/02-ladi-group/05.webp": [
+    1536,
+    1024
+  ],
+  "/photos/03-selected-works/03-kalite-kl530/01.webp": [
+    1488,
+    759
+  ],
+  "/photos/03-selected-works/03-kalite-kl530/02.webp": [
+    1361,
+    2048
+  ],
+  "/photos/03-selected-works/03-kalite-kl530/03.webp": [
+    1350,
+    1350
+  ],
+  "/photos/03-selected-works/03-kalite-kl530/04.webp": [
+    1000,
+    1000
+  ],
+  "/photos/03-selected-works/03-kalite-kl530/05.webp": [
+    2560,
+    980
+  ],
+  "/photos/03-selected-works/04-cooken-agency/01.webp": [
+    1726,
+    674
+  ],
+  "/photos/03-selected-works/04-cooken-agency/02.webp": [
+    1920,
+    1080
+  ],
+  "/photos/03-selected-works/04-cooken-agency/03.webp": [
+    784,
+    523
+  ],
+  "/photos/03-selected-works/04-cooken-agency/04.webp": [
+    933,
+    630
+  ],
+  "/photos/03-selected-works/04-cooken-agency/05.webp": [
+    933,
+    638
+  ],
+  "/photos/04-additional-projects/01-vinfast-emobility/01.webp": [
+    2048,
+    2048
+  ],
+  "/photos/04-additional-projects/01-vinfast-emobility/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/01-vinfast-emobility/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/01-vinfast-emobility/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/01-vinfast-emobility/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/02-pho-de-nhat/01.webp": [
+    1254,
+    1254
+  ],
+  "/photos/04-additional-projects/02-pho-de-nhat/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/02-pho-de-nhat/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/02-pho-de-nhat/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/02-pho-de-nhat/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/03-dalat-hasfarm/01.webp": [
+    1254,
+    1254
+  ],
+  "/photos/04-additional-projects/03-dalat-hasfarm/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/03-dalat-hasfarm/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/03-dalat-hasfarm/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/03-dalat-hasfarm/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/04-lazada-sale-video/01.webp": [
+    1280,
+    720
+  ],
+  "/photos/04-additional-projects/04-lazada-sale-video/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/04-lazada-sale-video/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/04-lazada-sale-video/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/04-lazada-sale-video/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/05-van-don-sea-village/01.webp": [
+    1080,
+    1080
+  ],
+  "/photos/04-additional-projects/05-van-don-sea-village/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/05-van-don-sea-village/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/05-van-don-sea-village/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/05-van-don-sea-village/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/06-catier-pet-food/01.webp": [
+    4897,
+    5961
+  ],
+  "/photos/04-additional-projects/06-catier-pet-food/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/06-catier-pet-food/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/06-catier-pet-food/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/04-additional-projects/06-catier-pet-food/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/05-social-content/01-facebook/cover.webp": [
+    617,
+    371
+  ],
+  "/photos/05-social-content/01-facebook/case-studies/01-palmolive/cover.webp": [
+    960,
+    421
+  ],
+  "/photos/05-social-content/01-facebook/case-studies/02-unie/cover.webp": [
+    447,
+    447
+  ],
+  "/photos/05-social-content/01-facebook/case-studies/03-kalite/cover.webp": [
+    960,
+    502
+  ],
+  "/photos/05-social-content/01-facebook/case-studies/04-bellhome/cover.webp": [
+    960,
+    365
+  ],
+  "/photos/05-social-content/01-facebook/case-studies/05-cooken/cover.webp": [
+    596,
+    335
+  ],
+  "/photos/05-social-content/01-facebook/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/05-social-content/01-facebook/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/05-social-content/01-facebook/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/05-social-content/01-facebook/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/05-social-content/02-tiktok/cover.webp": [
+    616,
+    371
+  ],
+  "/photos/05-social-content/02-tiktok/02.webp": [
+    919,
+    868
+  ],
+  "/photos/05-social-content/02-tiktok/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/05-social-content/02-tiktok/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/05-social-content/02-tiktok/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/05-social-content/03-website/cover.webp": [
+    616,
+    356
+  ],
+  "/photos/05-social-content/03-website/case-studies/01-ukg/cover.svg": [
+    1600,
+    1067
+  ],
+  "/photos/05-social-content/03-website/case-studies/02-bellhome/cover.webp": [
+    851,
+    315
+  ],
+  "/photos/05-social-content/03-website/case-studies/03-ladihomestay/cover.webp": [
+    2499,
+    1667
+  ],
+  "/photos/05-social-content/03-website/case-studies/04-kalite/cover.webp": [
+    800,
+    450
+  ],
+  "/photos/05-social-content/03-website/case-studies/05-unie/cover.webp": [
+    2048,
+    778
+  ],
+  "/photos/05-social-content/03-website/case-studies/06-hasuta/cover.webp": [
+    1400,
+    489
+  ],
+  "/photos/05-social-content/03-website/case-studies/07-cooken/cover.svg": [
+    1600,
+    1067
+  ],
+  "/photos/05-social-content/03-website/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/05-social-content/03-website/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/05-social-content/03-website/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/05-social-content/03-website/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/05-social-content/04-shopee/cover.webp": [
+    615,
+    356
+  ],
+  "/photos/05-social-content/04-shopee/case-studies/01-unie/cover.webp": [
+    2048,
+    2048
+  ],
+  "/photos/05-social-content/04-shopee/case-studies/02-kalite/cover.webp": [
+    1562,
+    1262
+  ],
+  "/photos/05-social-content/04-shopee/case-studies/03-bellhome-home/cover.svg": [
+    1600,
+    1067
+  ],
+  "/photos/05-social-content/04-shopee/case-studies/04-bellhome-beauty/cover.svg": [
+    1600,
+    1067
+  ],
+  "/photos/05-social-content/04-shopee/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/05-social-content/04-shopee/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/05-social-content/04-shopee/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/05-social-content/04-shopee/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/05-social-content/05-youtube/cover.webp": [
+    615,
+    280
+  ],
+  "/photos/05-social-content/05-youtube/case-studies/01-bellhome-wolfoo/cover.svg": [
+    1600,
+    1067
+  ],
+  "/photos/05-social-content/05-youtube/case-studies/02-kalite/cover.svg": [
+    1600,
+    1067
+  ],
+  "/photos/05-social-content/05-youtube/case-studies/03-unie/cover.svg": [
+    1600,
+    1067
+  ],
+  "/photos/05-social-content/05-youtube/case-studies/04-hasuta/cover.svg": [
+    1600,
+    1067
+  ],
+  "/photos/05-social-content/05-youtube/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/05-social-content/05-youtube/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/05-social-content/05-youtube/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/05-social-content/05-youtube/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/06-media-production/01-short-video/cover.webp": [
+    641,
+    373
+  ],
+  "/photos/06-media-production/01-short-video/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/06-media-production/01-short-video/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/06-media-production/01-short-video/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/06-media-production/01-short-video/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/06-media-production/02-tvc/cover.webp": [
+    639,
+    373
+  ],
+  "/photos/06-media-production/02-tvc/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/06-media-production/02-tvc/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/06-media-production/02-tvc/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/06-media-production/02-tvc/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/06-media-production/03-livestream/cover.webp": [
+    641,
+    357
+  ],
+  "/photos/06-media-production/03-livestream/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/06-media-production/03-livestream/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/06-media-production/03-livestream/04.webp": [
+    2000,
+    2000
+  ],
+  "/photos/06-media-production/03-livestream/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/07-event-management/event-01/01-overview.webp": [
+    2000,
+    2000
+  ],
+  "/photos/07-event-management/event-01/02-booth.webp": [
+    2000,
+    2000
+  ],
+  "/photos/07-event-management/event-01/03-attendees.webp": [
+    2000,
+    2000
+  ],
+  "/photos/07-event-management/event-01/04-activation.webp": [
+    2000,
+    2000
+  ],
+  "/photos/07-event-management/event-01/05-team.webp": [
+    2000,
+    2000
+  ],
+  "/photos/07-event-management/event-02/01-overview.webp": [
+    2000,
+    2000
+  ],
+  "/photos/07-event-management/event-02/02-booth.webp": [
+    3024,
+    4032
+  ],
+  "/photos/07-event-management/event-02/03-attendees.webp": [
+    3024,
+    4032
+  ],
+  "/photos/07-event-management/event-02/04-activation.webp": [
+    900,
+    599
+  ],
+  "/photos/07-event-management/event-02/05-team.webp": [
+    1024,
+    826
+  ],
+  "/photos/07-event-management/event-03/01-overview.svg": [
+    1600,
+    1067
+  ],
+  "/photos/07-event-management/event-03/02-booth.svg": [
+    1600,
+    1067
+  ],
+  "/photos/07-event-management/event-03/03-attendees.svg": [
+    1600,
+    1067
+  ],
+  "/photos/07-event-management/event-03/04-activation.svg": [
+    1600,
+    1067
+  ],
+  "/photos/07-event-management/event-03/05-team.svg": [
+    1600,
+    1067
+  ],
+  "/photos/08-digital-ads/01-cover.svg": [
+    1600,
+    1067
+  ],
+  "/photos/08-digital-ads/02-fb-ads.webp": [
+    602,
+    377
+  ],
+  "/photos/08-digital-ads/03-tiktok-ads.webp": [
+    601,
+    377
+  ],
+  "/photos/08-digital-ads/04-shopee-ads.webp": [
+    602,
+    370
+  ],
+  "/photos/08-digital-ads/05-gg-ads.webp": [
+    601,
+    370
+  ],
+  "/photos/08-digital-ads/case-studies/01-bell-home-always-on-social/01.svg": [
+    1600,
+    1067
+  ],
+  "/photos/08-digital-ads/case-studies/01-bell-home-always-on-social/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/01-bell-home-always-on-social/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/01-bell-home-always-on-social/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/01-bell-home-always-on-social/05.webp": [
+    941,
+    1672
+  ],
+  "/photos/08-digital-ads/case-studies/02-unie-always-on-facebook/01.svg": [
+    1600,
+    1067
+  ],
+  "/photos/08-digital-ads/case-studies/02-unie-always-on-facebook/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/02-unie-always-on-facebook/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/02-unie-always-on-facebook/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/02-unie-always-on-facebook/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/03-unie-content-sales-lead-gen/01.svg": [
+    1600,
+    1067
+  ],
+  "/photos/08-digital-ads/case-studies/03-unie-content-sales-lead-gen/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/03-unie-content-sales-lead-gen/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/03-unie-content-sales-lead-gen/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/03-unie-content-sales-lead-gen/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/04-ladi-homestay-direct-booking/01.webp": [
+    1122,
+    1402
+  ],
+  "/photos/08-digital-ads/case-studies/04-ladi-homestay-direct-booking/02.webp": [
+    1061,
+    1547
+  ],
+  "/photos/08-digital-ads/case-studies/04-ladi-homestay-direct-booking/03.webp": [
+    1052,
+    1577
+  ],
+  "/photos/08-digital-ads/case-studies/04-ladi-homestay-direct-booking/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/04-ladi-homestay-direct-booking/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/05-palmolive-brand-awareness/01.webp": [
+    1081,
+    1921
+  ],
+  "/photos/08-digital-ads/case-studies/05-palmolive-brand-awareness/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/05-palmolive-brand-awareness/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/05-palmolive-brand-awareness/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/05-palmolive-brand-awareness/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/06-unie-tiktok-shop-livestream/01.svg": [
+    1600,
+    1067
+  ],
+  "/photos/08-digital-ads/case-studies/06-unie-tiktok-shop-livestream/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/06-unie-tiktok-shop-livestream/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/06-unie-tiktok-shop-livestream/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/06-unie-tiktok-shop-livestream/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/07-vinhomes-tiktok-follower-growth/01.svg": [
+    1600,
+    1067
+  ],
+  "/photos/08-digital-ads/case-studies/07-vinhomes-tiktok-follower-growth/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/07-vinhomes-tiktok-follower-growth/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/07-vinhomes-tiktok-follower-growth/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/07-vinhomes-tiktok-follower-growth/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/08-bell-home-shopee-livestream/01.svg": [
+    1600,
+    1067
+  ],
+  "/photos/08-digital-ads/case-studies/08-bell-home-shopee-livestream/02.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/08-bell-home-shopee-livestream/03.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/08-bell-home-shopee-livestream/04.svg": [
+    1200,
+    800
+  ],
+  "/photos/08-digital-ads/case-studies/08-bell-home-shopee-livestream/05.svg": [
+    1200,
+    800
+  ],
+  "/photos/09-inspiration/01-inspiration.svg": [
+    2400,
+    1500
+  ]
 }
