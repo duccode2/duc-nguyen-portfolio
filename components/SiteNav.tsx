@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/Icons";
 import LangToggle from "@/components/LangToggle";
+import ThemeToggle from "@/components/ThemeToggle";
 import { site, about } from "@/content/content";
 
 // Shared fixed header: name left; nav + social links right. "work" scrolls
@@ -43,6 +44,7 @@ export default function SiteNav({
           {site.nav.inspiration}
         </Link>
         <LangToggle />
+        <ThemeToggle />
         <div className="top-socials">
           {about.socials.map((b) => (
             <a

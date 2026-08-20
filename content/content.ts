@@ -570,7 +570,7 @@ export const playProjects: Project[] = [
         vi: "Trong vai trò Brand Marketing Executive, tôi lên content plan và trực tiếp triển khai visual/video ngắn cho VinFast, chuyển tinh thần di chuyển xanh thành hình ảnh lifestyle trẻ trung, gần gũi trên social.",
       },
     ],
-    images: playImgs("vinfast-emobility", 5, ["webp"]),
+    images: playImgs("vinfast-emobility", 5, ["webp", "webp", "webp", "webp", "webp"]),
   },
   {
     slug: "pho-de-nhat",
@@ -583,17 +583,55 @@ export const playProjects: Project[] = [
         vi: 'Trong vai trò Brand Marketing Executive, tôi lập kế hoạch và thực thi campaign content cho Phở Đệ Nhất: key message, Facebook, TikTok, KOL/KOC, key visual và video xoay quanh câu chuyện "Bí quyết gia truyền".',
       },
     ],
-    images: playImgs("pho-de-nhat", 5, ["webp"]),
+    images: playImgs("pho-de-nhat", 5, ["webp", "webp", "webp", "webp", "webp"]),
   },
   {
     slug: "dalat-hasfarm",
-    title: { en: "Dalat Hasfarm — Digital Shelf Talker", vi: "Dalat Hasfarm — Digital Shelf Talker" },
-    year: "2023",
-    tag: { en: "Retail Content", vi: "Retail Content" },
+    title: { en: "Dalat Hasfarm — Facebook & TikTok Content Campaign", vi: "Dalat Hasfarm — Chiến Dịch Content Facebook & TikTok" },
+    year: "2023–2024",
+    tag: { en: "Social Content Campaign", vi: "Social Content Campaign" },
     body: [
       {
-        en: "As a Brand Marketing Executive, I planned point-of-sale content and directly developed the concept, storyboard, and CTA, coordinating motion production for Dalat Hasfarm's Digital Shelf Talker.",
-        vi: "Trong vai trò Brand Marketing Executive, tôi lên kế hoạch nội dung tại điểm bán và trực tiếp phát triển concept, storyboard, CTA, phối hợp motion production cho Digital Shelf Talker của Dalat Hasfarm.",
+        en: "As a Brand Marketing Executive, I managed both the Facebook and TikTok channels for Dalat Hasfarm across 2023–2024, responsible for content direction and production — short video, TikTok content, and Facebook content — to grow brand awareness.",
+        vi: "Trong vai trò Brand Marketing Executive, tôi quản lý cả 2 kênh Facebook và TikTok của Dalat Hasfarm trong giai đoạn 2023–2024, chịu trách nhiệm định hướng và sản xuất nội dung — short video, content TikTok và content Facebook — nhằm tăng độ nhận diện thương hiệu.",
+      },
+    ],
+    study: [
+      {
+        heading: { en: "Behind-the-Scenes Storytelling", vi: "Góc Nhìn Hậu Trường" },
+        body: [
+          {
+            en: "Brought customers a new perspective beyond the finished flower arrangements they usually saw: an inside look at the greenhouses, the flower farms, and the methods used to harvest and transport flowers — content most audiences never got to see.",
+            vi: "Mang đến cho khách hàng một góc nhìn mới, khác với hình ảnh hoa thành phẩm quen thuộc: góc nhìn từ bên trong nhà kính, các trang trại trồng hoa, cùng các phương pháp khai thác và di chuyển hoa — những nội dung mà phần lớn khán giả chưa từng thấy.",
+          },
+        ],
+      },
+      {
+        heading: { en: "Content Direction & Production", vi: "Định Hướng & Sản Xuất Nội Dung" },
+        body: [
+          {
+            en: "Directed and produced short-form video for TikTok and Facebook built around this behind-the-scenes angle, alongside standard product and brand content, keeping a consistent posting rhythm across both platforms.",
+            vi: "Định hướng và sản xuất video ngắn cho TikTok và Facebook xoay quanh góc nhìn hậu trường này, song song với content sản phẩm và thương hiệu thông thường, giữ nhịp đăng bài đều đặn trên cả 2 nền tảng.",
+          },
+        ],
+      },
+      {
+        heading: { en: "Digital Shelf Talker", vi: "Digital Shelf Talker" },
+        body: [
+          {
+            en: "Also planned point-of-sale content and directly developed the concept, storyboard, and CTA, coordinating motion production for Dalat Hasfarm's Digital Shelf Talker — extending the same brand storytelling into the retail environment.",
+            vi: "Ngoài ra còn lên kế hoạch nội dung tại điểm bán và trực tiếp phát triển concept, storyboard, CTA, phối hợp motion production cho Digital Shelf Talker của Dalat Hasfarm — mở rộng cùng câu chuyện thương hiệu sang môi trường bán lẻ.",
+          },
+        ],
+      },
+      {
+        heading: { en: "Skills Applied", vi: "Kỹ Năng Áp Dụng" },
+        body: [
+          {
+            en: "Multi-platform content direction (Facebook & TikTok), short-form video production, storytelling with behind-the-scenes/farm content, and retail motion content coordination for the Digital Shelf Talker.",
+            vi: "Định hướng content đa nền tảng (Facebook & TikTok), sản xuất video ngắn, kể chuyện bằng content hậu trường/trang trại, và điều phối motion content bán lẻ cho Digital Shelf Talker.",
+          },
+        ],
       },
     ],
     images: playImgs("dalat-hasfarm", 5, ["webp"]),
@@ -613,29 +651,126 @@ export const playProjects: Project[] = [
   },
   {
     slug: "van-don-sea-village",
-    title: { en: "Van Don Sea Village — Destination Branding", vi: "Làng Nuôi Biển Vân Đồn — Thương hiệu điểm đến" },
+    title: { en: "Van Don Sea Village — Full Marketing Ownership", vi: "Làng Nuôi Biển Vân Đồn — Chịu Trách Nhiệm Marketing Full" },
     year: "2022",
-    tag: { en: "Destination Branding", vi: "Destination Branding" },
+    tag: { en: "Brand Marketing", vi: "Brand Marketing" },
     body: [
       {
-        en: "As a Brand Marketing Specialist, I built the brand plan and directly developed the positioning, brand story, flagship model, introduction materials, and rollout roadmap for Van Don Sea Village.",
-        vi: "Trong vai trò Brand Marketing Specialist, tôi xây brand plan và trực tiếp phát triển định vị, brand story, mô hình flagship, tài liệu giới thiệu cùng lộ trình triển khai cho Làng Nuôi Biển Vân Đồn.",
+        en: "As a Brand Marketing Specialist, I was responsible for marketing in full for Van Don Sea Village — from brand strategy through to content and channel execution, not positioning alone handed off for someone else to run.",
+        vi: "Trong vai trò Brand Marketing Specialist, tôi chịu trách nhiệm marketing full cho Làng Nuôi Biển Vân Đồn — từ chiến lược thương hiệu đến triển khai content và kênh, không chỉ dừng ở định vị rồi giao lại cho người khác thực thi.",
       },
     ],
-    images: playImgs("van-don-sea-village", 5, ["webp"]),
+    study: [
+      {
+        heading: { en: "Brand Strategy & Positioning", vi: "Chiến Lược & Định Vị Thương Hiệu" },
+        body: [
+          {
+            en: "Built the brand plan and directly developed the positioning (\"Hải sản Vân Đồn — vị biển nơi đất rồng thiêng\"), brand story, flagship model, introduction materials, and rollout roadmap for the destination brand.",
+            vi: "Xây brand plan và trực tiếp phát triển định vị (\"Hải sản Vân Đồn — vị biển nơi đất rồng thiêng\"), brand story, mô hình flagship, tài liệu giới thiệu cùng lộ trình triển khai cho thương hiệu điểm đến.",
+          },
+        ],
+      },
+      {
+        heading: { en: "Content & Social Execution", vi: "Triển Khai Content & Social" },
+        body: [
+          {
+            en: "Ran Facebook content for the brand, and directed product/food photography — from working fishermen and oyster farms to the finished seafood dishes (grilled oysters, seafood congee) — to carry the brand story into everyday social content, not just launch materials.",
+            vi: "Vận hành content Facebook cho thương hiệu, và định hướng chụp ảnh sản phẩm/món ăn — từ hình ảnh ngư dân, bè nuôi hàu đến các món hải sản thành phẩm (hàu nướng, cháo hải sản) — để đưa brand story vào content hàng ngày, không chỉ dừng ở tài liệu ra mắt.",
+          },
+        ],
+      },
+      {
+        heading: { en: "Skills Applied", vi: "Kỹ Năng Áp Dụng" },
+        body: [
+          {
+            en: "Brand strategy & positioning, brand storytelling, content planning & social execution, and photography direction — covering both the strategic groundwork and the ongoing content that kept the brand visible day to day.",
+            vi: "Chiến lược & định vị thương hiệu, xây brand story, lập kế hoạch nội dung & triển khai social, và định hướng chụp ảnh — bao quát cả phần nền tảng chiến lược lẫn content duy trì độ hiện diện của thương hiệu hàng ngày.",
+          },
+        ],
+      },
+    ],
+    images: playImgs("van-don-sea-village", 5, ["webp", "webp", "webp", "webp", "webp"]),
   },
   {
     slug: "catier-pet-food",
-    title: { en: "Catier — Pet Food Brand Content", vi: "Catier — Brand đồ ăn cho thú cưng" },
+    title: { en: "Catier — Fresh Pet Food Marketing & GTM", vi: "Catier — Marketing & GTM cho đồ ăn tươi thú cưng" },
     year: "2022",
-    tag: { en: "Brand Content", vi: "Brand Content" },
+    tag: { en: "Marketing & GTM", vi: "Marketing & GTM" },
     body: [
       {
-        en: "As a Brand Marketing Executive, I built the content plan and directly executed briefs, social posters, product visuals, and sales messaging for Catier Pet Food.",
-        vi: "Trong vai trò Brand Marketing Executive, tôi lên content plan và trực tiếp triển khai brief, social poster, product visual cùng sales message cho Catier Pet Food.",
+        en: "As a Brand Marketing Executive, I owned marketing end-to-end for Catier, solo — go-to-market planning, content, and the online-to-offline sales operation, with no dedicated team to hand work off to.",
+        vi: "Trong vai trò Brand Marketing Executive, tôi trực tiếp phụ trách toàn bộ marketing cho Catier, một mình — từ lên kế hoạch go-to-market, content, đến vận hành bán hàng online-to-offline — không có team riêng để giao việc.",
+      },
+      {
+        en: "Fresh Pet Food is a harder GTM problem than shelf-stable kibble: short shelf life meant the sales model, not just the content, had to be built around freshness.",
+        vi: "Fresh Pet Food là một bài toán go-to-market khó hơn đồ khô đóng gói: hạn sử dụng ngắn buộc mô hình bán hàng, chứ không chỉ content, phải được xây dựng xoay quanh yếu tố tươi mới.",
       },
     ],
-    images: playImgs("catier-pet-food", 5, ["webp"]),
+    study: [
+      {
+        heading: { en: "Go-to-Market Strategy", vi: "Chiến Lược Go-to-Market" },
+        body: [
+          {
+            en: "Positioned Catier on \"100% nguyên liệu tươi\" (100% fresh ingredients) against dry-kibble incumbents, and built the launch plan around trial-driving offers (e.g. the \"Mua 1 Được 6\" bundle) to overcome the switching cost of a new, unfamiliar format.",
+            vi: "Định vị Catier trên yếu tố \"100% nguyên liệu tươi\" để cạnh tranh với các thương hiệu đồ khô đã có chỗ đứng, xây kế hoạch ra mắt xoay quanh các ưu đãi kích thích dùng thử (như combo \"Mua 1 Được 6\") để vượt qua rào cản chuyển đổi sang một định dạng sản phẩm còn mới lạ.",
+          },
+          {
+            en: "Planned the channel mix from scratch: social content to build awareness and trust, Facebook and Shopee to convert, and a pickup-station network to solve last-mile delivery for a chilled, short-shelf-life product.",
+            vi: "Lên kế hoạch kênh bán từ đầu: content social để xây nhận diện và niềm tin, Facebook và Shopee để chuyển đổi, và mạng lưới pickup station để giải bài toán giao hàng chặng cuối cho sản phẩm cần bảo quản lạnh, hạn dùng ngắn.",
+          },
+        ],
+      },
+      {
+        heading: { en: "Online Sales — Facebook & Shopee", vi: "Bán Hàng Online — Facebook & Shopee" },
+        body: [
+          {
+            en: "Ran the Catier Petfood Facebook page as the primary sales channel — content-to-DM/comment order flow, promo posts, and direct customer messaging.",
+            vi: "Vận hành fanpage Catier Petfood làm kênh bán chính — quy trình từ content ra đơn qua inbox/comment, bài đăng khuyến mãi và nhắn tin trực tiếp với khách.",
+          },
+          {
+            en: "Set up and managed the Shopee shop: product listings, pricing, and promotions, giving customers a self-serve checkout option alongside the Facebook-led sales flow.",
+            vi: "Thiết lập và quản lý shop Shopee: đăng sản phẩm, giá bán và khuyến mãi, tạo thêm lựa chọn tự đặt hàng bên cạnh luồng bán chính qua Facebook.",
+          },
+        ],
+      },
+      {
+        heading: { en: "Pickup Station Network", vi: "Mạng Lưới Pickup Station" },
+        body: [
+          {
+            en: "Coordinated a network of pickup points so customers could collect fresh orders nearby instead of relying on standard courier delivery — protecting product quality for a chilled item with a short shelf life.",
+            vi: "Điều phối mạng lưới điểm pickup để khách có thể nhận đơn hàng tươi gần khu vực sinh sống thay vì phụ thuộc hoàn toàn vào giao hàng qua đơn vị vận chuyển thông thường — giữ chất lượng sản phẩm cho một mặt hàng cần bảo quản lạnh, hạn dùng ngắn.",
+          },
+        ],
+      },
+      {
+        heading: { en: "Production Coordination", vi: "Điều Phối Xưởng Sản Xuất" },
+        body: [
+          {
+            en: "Worked directly with the production workshop on output planning against the sales/promotion calendar, keeping supply aligned with demand spikes from campaigns like \"Mua 1 Được 6\".",
+            vi: "Làm việc trực tiếp với xưởng sản xuất để lên kế hoạch sản lượng bám theo lịch bán hàng/khuyến mãi, đảm bảo nguồn cung đáp ứng được các đợt tăng nhu cầu từ chiến dịch như \"Mua 1 Được 6\".",
+          },
+        ],
+      },
+      {
+        heading: { en: "Content Execution", vi: "Triển Khai Content" },
+        body: [
+          {
+            en: "Built the monthly content calendar around Catier's product line (pate flavors: beef & cheese, tuna, shredded chicken, salmon, pigeon), wrote creative briefs and directed design/photography for posters and product visuals, and wrote captions, sales messaging, and educational copy (e.g. \"Cách chọn thức ăn cho Boss\") to build trust with pet owners.",
+            vi: "Lên content calendar hàng tháng bám theo dòng sản phẩm của Catier (các vị pate: bò phô mai, cá ngừ, ức gà xé, cá hồi, chim câu), viết creative brief và định hướng thiết kế/chụp ảnh cho poster và product visual, viết caption, sales message và nội dung giáo dục (ví dụ \"Cách chọn thức ăn cho Boss\") để xây niềm tin với chủ nuôi thú cưng.",
+          },
+        ],
+      },
+      {
+        heading: { en: "Skills Applied", vi: "Kỹ Năng Áp Dụng" },
+        body: [
+          {
+            en: "Go-to-market planning, e-commerce channel management (Facebook & Shopee), offline logistics/pickup-point coordination, production & supply coordination, content planning & copywriting, and creative briefing & art direction — all without a dedicated team, so prioritization and time management mattered as much as the strategy or creative work itself.",
+            vi: "Lập kế hoạch go-to-market, quản lý kênh e-commerce (Facebook & Shopee), điều phối logistics/điểm pickup offline, điều phối sản xuất & nguồn cung, lập kế hoạch nội dung & copywriting, viết brief & định hướng sáng tạo — tất cả không có team riêng, nên khả năng ưu tiên công việc và quản lý thời gian quan trọng ngang với chiến lược hay năng lực sáng tạo.",
+          },
+        ],
+      },
+    ],
+    images: playImgs("catier-pet-food", 5, ["webp", "webp", "webp", "webp", "webp"]),
   },
 ];
 
@@ -800,6 +935,16 @@ export const subProjects: SubProject[] = [
         brief: {
           en: "Agency-side content direction — social content supporting Cooken's work connecting brands with KOLs/KOCs.",
           vi: "Định hướng nội dung phía agency — content social hỗ trợ hoạt động kết nối nhãn hàng với KOL/KOC của Cooken.",
+        },
+      },
+      {
+        client: "Làng Nuôi Biển Vân Đồn",
+        href: "https://www.facebook.com/LangNuoiBienVanDon",
+        cover: pic("/photos/05-social-content/01-facebook/case-studies/06-van-don/cover.webp"),
+        role: { en: "Brand Marketing Specialist", vi: "Brand Marketing Specialist" },
+        brief: {
+          en: "Content Facebook for a seafood destination brand — product and lifestyle photography-led posts built around the fishing-village story.",
+          vi: "Content Facebook cho thương hiệu điểm đến hải sản — bài viết dẫn dắt bằng ảnh sản phẩm và đời sống, xoay quanh câu chuyện làng chài.",
         },
       },
     ],
@@ -1618,6 +1763,8 @@ export const eventOverviewSkills: Bilingual[] = [
   { en: "Budget & vendor management", vi: "Quản lý ngân sách & nhà cung cấp" },
   { en: "Timeline / run sheet / manpower coordination", vi: "Timeline / run sheet / điều phối nhân sự" },
   { en: "Production & POSM", vi: "Production & POSM" },
+  { en: "Workshop, seminar & webinar organization (in-person and online)", vi: "Tổ chức workshop, seminar & webinar (trực tiếp và trực tuyến)" },
+  { en: "Speaker/KOL and content agenda coordination", vi: "Điều phối diễn giả/KOL và agenda nội dung" },
   { en: "On-ground execution", vi: "Điều phối onsite" },
   { en: "Post-event reporting", vi: "Tổng hợp báo cáo sau chương trình" },
 ];
@@ -1657,50 +1804,97 @@ const placeholderResponsibilities: Bilingual[] = [
   { en: "Coordinate onsite and handle issues as they come up", vi: "Điều phối onsite và xử lý phát sinh" },
   { en: "Compile results after the program", vi: "Tổng hợp kết quả sau chương trình" },
 ];
-const placeholderResults: Bilingual[] = [
-  { en: "Add attendee count here", vi: "Thêm số lượng khách tham dự" },
-  { en: "Add vendors/partners coordinated here", vi: "Thêm số nhà cung cấp/đối tác đã điều phối" },
-  { en: "Add schedule/budget performance here", vi: "Thêm kết quả tiến độ/ngân sách" },
-];
-const placeholderObjective: Bilingual = {
-  en: "What was this event's objective? Fill in once the event is chosen.",
-  vi: "Mục tiêu sự kiện là gì? Điền vào khi đã chọn sự kiện.",
-};
-const placeholderRole: Bilingual = { en: "Event Lead / Project Lead / Marketing Lead", vi: "Event Lead / Project Lead / Marketing Lead" };
-
 export const eventCaseStudies: EventCaseStudy[] = [
   {
     slug: "event-01",
-    category: "EVENT / BRAND ACTIVATION",
-    title: { en: "Event 1", vi: "Sự kiện 1" },
-    objective: placeholderObjective,
-    role: placeholderRole,
+    category: "EVENT / PRODUCT LAUNCH",
+    title: { en: "Wolfoo x Bell Home — Launch Event", vi: "Wolfoo x Bell Home — Lễ Ra Mắt" },
+    objective: {
+      en: "Launch the Wolfoo Baby Bell Home mother-and-baby line at retail — build awareness, drive on-the-spot trial, and give the new line a strong first public moment.",
+      vi: "Ra mắt dòng sản phẩm mẹ & bé Wolfoo Baby Bell Home tại điểm bán — xây độ phủ thương hiệu, thúc đẩy dùng thử tại chỗ và tạo dấu ấn ra mắt mạnh mẽ cho dòng sản phẩm mới.",
+    },
+    role: { en: "Brand Marketing Lead", vi: "Brand Marketing Lead" },
     scope: placeholderScope,
-    responsibilities: placeholderResponsibilities,
-    results: placeholderResults,
+    responsibilities: [
+      { en: "Build the launch concept & rollout plan with the Wolfoo IP partner", vi: "Xây dựng concept ra mắt & kế hoạch triển khai cùng đối tác bản quyền Wolfoo" },
+      { en: "Set timeline, checklist, and manpower assignment for the mall activation", vi: "Lập timeline, checklist và phân công nhân sự cho hoạt động tại mall" },
+      { en: "Manage budget & vendors: stage, booth, entertainment program, gifting", vi: "Quản lý ngân sách & nhà cung cấp: sân khấu, booth, chương trình giải trí, quà tặng" },
+      { en: "Coordinate production: backdrop, booth, POSM, sampling stock", vi: "Điều phối production: backdrop, booth, POSM, hàng sample" },
+      { en: "Coordinate onsite on event day and handle issues as they came up", vi: "Điều phối onsite trong ngày sự kiện và xử lý phát sinh" },
+      { en: "Compile results and press/media coverage after the program", vi: "Tổng hợp kết quả và các tin bài truyền thông sau chương trình" },
+    ],
+    results: [
+      { en: "Held at the Future Atrium, Aeon Mall Hà Đông, drawing hundreds of families on the day", vi: "Tổ chức tại Future Atrium, Aeon Mall Hà Đông, thu hút hàng trăm gia đình tham dự trực tiếp" },
+      { en: "Puppet show, acrobatic performance, games, and a lucky wheel kept the family audience engaged", vi: "Múa rối, xiếc, minigame và vòng quay may mắn giữ chân đối tượng gia đình xuyên suốt sự kiện" },
+      { en: "Over 1,000 gifts given out; free hands-on product trial at the booth", vi: "Trao hơn 1.000 phần quà; cho khách trải nghiệm sản phẩm miễn phí tại booth" },
+      { en: "Covered by VTV1; the wider launch reached an estimated 100,000 visitors across retail activation", vi: "Được VTV1 đưa tin; toàn chương trình retail activation của đợt ra mắt tiếp cận ước tính 100.000 lượt khách" },
+    ],
     gallery: eventGallery("event-01", ["webp", "webp", "webp", "webp", "webp"]),
   },
   {
     slug: "event-02",
-    category: "EVENT / BRAND ACTIVATION",
-    title: { en: "Event 2", vi: "Sự kiện 2" },
-    objective: placeholderObjective,
-    role: placeholderRole,
+    category: "EVENT / SPONSORSHIP",
+    title: { en: "Kalite x Women Ekiden Running", vi: "Kalite x Women Ekiden Running" },
+    objective: {
+      en: "Position Kalite alongside an active, health-conscious lifestyle by sponsoring a women's community relay race — reaching a female audience aligned with the brand's kitchen and home appliance line.",
+      vi: "Gắn hình ảnh Kalite với lối sống chủ động, khoẻ mạnh thông qua tài trợ một giải chạy tiếp sức cộng đồng dành cho nữ giới — tiếp cận đúng nhóm khách hàng nữ phù hợp với ngành hàng gia dụng nhà bếp của thương hiệu.",
+    },
+    role: { en: "Brand Marketing Lead", vi: "Brand Marketing Lead" },
     scope: placeholderScope,
-    responsibilities: placeholderResponsibilities,
-    results: placeholderResults,
+    responsibilities: [
+      { en: "Negotiate and manage the Platinum sponsorship package with the race organizer", vi: "Đàm phán và quản lý gói tài trợ Platinum với ban tổ chức giải chạy" },
+      { en: "Plan Kalite's on-site brand presence: booth, product display, branding across the race route", vi: "Lên kế hoạch hiện diện thương hiệu tại sự kiện: booth, trưng bày sản phẩm, nhận diện dọc đường chạy" },
+      { en: "Coordinate content and social amplification around race day", vi: "Điều phối nội dung và lan toả truyền thông quanh ngày diễn ra giải chạy" },
+      { en: "Coordinate onsite on event day and handle issues as they came up", vi: "Điều phối onsite trong ngày sự kiện và xử lý phát sinh" },
+      { en: "Compile results after the program", vi: "Tổng hợp kết quả sau chương trình" },
+    ],
+    results: [
+      { en: "Kalite Vietnam took the Platinum sponsor slot for Women Ekiden Running, season 3", vi: "Kalite Việt Nam giữ vị trí Nhà tài trợ Platinum cho giải Women Ekiden Running mùa 3" },
+      { en: "Add attendee / running-club participation count here", vi: "Thêm số lượng người tham dự / câu lạc bộ chạy tham gia" },
+      { en: "Add reach across race-day content and partner coverage here", vi: "Thêm số liệu tiếp cận nội dung ngày chạy và các kênh đối tác" },
+    ],
     gallery: eventGallery("event-02", ["webp", "webp", "webp", "webp", "webp"]),
   },
   {
     slug: "event-03",
-    category: "EVENT / BRAND ACTIVATION",
-    title: { en: "Event 3", vi: "Sự kiện 3" },
-    objective: placeholderObjective,
-    role: placeholderRole,
+    category: "EVENT / DISTRIBUTOR & DEALER",
+    title: { en: "Distributor / Dealer Events", vi: "Sự Kiện Nhà Phân Phối / Đại Lý" },
+    objective: {
+      en: "Events built for the distribution channel, not the end consumer — conferences, year-end recognition programs, and dealer gatherings aimed at aligning the channel with business direction and rewarding performance.",
+      vi: "Sự kiện dành cho hệ thống nhà phân phối/đại lý, không hướng tới người tiêu dùng cuối — hội nghị, lễ tổng kết cuối năm, chương trình ghi nhận đóng góp, nhằm gắn kết kênh phân phối với định hướng kinh doanh và khích lệ hiệu suất.",
+    },
+    role: { en: "Event Lead / Project Lead / Marketing Lead", vi: "Event Lead / Project Lead / Marketing Lead" },
     scope: placeholderScope,
     responsibilities: placeholderResponsibilities,
-    results: placeholderResults,
+    results: [
+      { en: "Add a short list of distributor/dealer programs and brands here", vi: "Thêm danh sách ngắn các chương trình nhà phân phối/đại lý và nhãn hàng" },
+      { en: "Add typical scale here (100–500 guests, per the Core Capabilities stat)", vi: "Thêm quy mô thường gặp (100–500 khách, theo mục Core Capabilities)" },
+    ],
     gallery: eventGallery("event-03"),
+  },
+  {
+    slug: "event-04",
+    category: "EVENT / WORKSHOP & WEBINAR",
+    title: { en: "Workshop, Seminar & Webinar", vi: "Workshop, Seminar & Webinar" },
+    objective: {
+      en: "Knowledge-sharing programs — in-person workshops/seminars and online webinars — built to educate customers, distributors, or internal teams and support product/brand positioning.",
+      vi: "Chương trình chia sẻ kiến thức — workshop/seminar trực tiếp và webinar trực tuyến — nhằm đào tạo khách hàng, nhà phân phối hoặc đội ngũ nội bộ, đồng thời hỗ trợ định vị sản phẩm/thương hiệu.",
+    },
+    role: { en: "Event Lead / Project Lead / Marketing Lead", vi: "Event Lead / Project Lead / Marketing Lead" },
+    scope: "Concept & Agenda → Speaker/KOL → Venue or Platform → Registration → Production → Reporting",
+    responsibilities: [
+      { en: "Build the program concept, agenda, and content angle", vi: "Xây dựng concept chương trình, agenda và góc độ nội dung" },
+      { en: "Identify and coordinate speakers/KOLs, including content and rehearsal", vi: "Tìm và điều phối diễn giả/KOL, bao gồm nội dung và tổng duyệt" },
+      { en: "Set up the venue (in-person) or streaming platform (Zoom/Teams/Facebook Live) for online webinars", vi: "Chuẩn bị venue (trực tiếp) hoặc nền tảng streaming (Zoom/Teams/Facebook Live) cho webinar trực tuyến" },
+      { en: "Manage registration, invitations, and attendee communication", vi: "Quản lý đăng ký, thư mời và liên lạc với người tham dự" },
+      { en: "Moderate and handle technical support during the session, onsite or online", vi: "Điều phối và hỗ trợ kỹ thuật trong lúc diễn ra chương trình, cả trực tiếp lẫn trực tuyến" },
+      { en: "Compile attendance, feedback, and follow-up materials after the program", vi: "Tổng hợp số liệu tham dự, feedback và tài liệu follow-up sau chương trình" },
+    ],
+    results: [
+      { en: "Add a short list of workshops/webinars run and their audience here", vi: "Thêm danh sách ngắn các workshop/webinar đã tổ chức và đối tượng tham dự" },
+      { en: "Add attendance / registration numbers here", vi: "Thêm số liệu đăng ký / tham dự" },
+    ],
+    gallery: eventGallery("event-04"),
   },
 ];
 

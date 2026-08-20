@@ -50,7 +50,14 @@ export default function HomeLayout({ children }: { children: React.ReactNode }) 
           <h2 className="section-label">
             <T value={brandsLabel} />
           </h2>
-          <p className="brands-list">{brands.join(" · ")}</p>
+          <p className="brands-list">
+            {brands.map((b, i) => (
+              <span key={b}>
+                <span className="brand-name">{b}</span>
+                {i < brands.length - 1 && " · "}
+              </span>
+            ))}
+          </p>
         </section>
 
         {/* ---------- projects: full-bleed grid of screen recordings ---------- */}

@@ -4,7 +4,9 @@
 
 :root {
   --paper: #0b0b0d; /* near-black ground */
+  --paper-rgb: 11, 11, 13; /* same color as --paper, as r,g,b for rgba() */
   --ink: #f2f4f7;
+  --ink-rgb: 242, 244, 247; /* same color as --ink, as r,g,b for rgba() */
   /* 0.68 alpha keeps AA contrast for small text on the near-black ground */
   --ink-soft: rgba(242, 244, 247, 0.68);
   --hairline: rgba(242, 244, 247, 0.14);
@@ -26,6 +28,23 @@
   --s-7: 48px;
   --s-8: 64px;
   --s-9: 96px;
+}
+
+/* Light theme — a neutral, editorial palette (this project's own original
+   look, before the hand-written dark redesign). Applied by setting
+   data-theme="light" on <html> (see ThemeToggle.tsx / ThemeProvider.tsx).
+   Only the 5 color tokens change; everything else (spacing, tracking,
+   easing) is theme-agnostic and stays in :root above. The hero's page-curl
+   scene is deliberately exempt — see .hero below. */
+:root[data-theme="light"] {
+  --paper: #f7f6f4;
+  --paper-rgb: 247, 246, 244;
+  --ink: #16171a;
+  --ink-rgb: 22, 23, 26;
+  /* 0.64 alpha keeps AA contrast for small text on the near-white ground */
+  --ink-soft: rgba(22, 23, 26, 0.64);
+  --hairline: rgba(22, 23, 26, 0.12);
+  --ph: #e9e7e2; /* image placeholder (light) */
 }
 
 /* one focus language everywhere: 2px ring, offset, ≥3:1 against paper */
@@ -123,7 +142,7 @@ img {
 }
 
 ::selection {
-  background: rgba(242, 244, 247, 0.85);
+  background: var(--ink);
   color: var(--paper);
 }
 
@@ -207,14 +226,14 @@ section {
   position: absolute;
   inset: 0;
   z-index: -1;
-  /* EXACT paper color so the bar is invisible over plain background
-     (a lighter tint + brightness read as a white band on mobile); the
-     near-opaque gradient is what keeps the nav readable over text */
+  /* EXACT paper color (via --paper-rgb, so it tracks the theme) so the bar
+     is invisible over plain background; the near-opaque gradient is what
+     keeps the nav readable over text */
   background: linear-gradient(
     to bottom,
-    rgba(11, 11, 13, 0.97),
-    rgba(11, 11, 13, 0.9) 45%,
-    rgba(11, 11, 13, 0)
+    rgba(var(--paper-rgb), 0.97),
+    rgba(var(--paper-rgb), 0.9) 45%,
+    rgba(var(--paper-rgb), 0)
   );
   -webkit-backdrop-filter: blur(16px) saturate(0.9);
   backdrop-filter: blur(16px) saturate(0.9);
@@ -298,6 +317,26 @@ section {
   opacity: 0.6;
 }
 
+/* light/dark toggle — sits right after <LangToggle> in the nav row */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  margin-left: 2px;
+  cursor: pointer;
+  color: var(--ink-soft);
+  transition: color 0.2s;
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
+}
+
 /* work ▾ dropdown — CSS only (hover + focus-within for touch) */
 .menu {
   position: relative;
@@ -342,7 +381,7 @@ section {
 }
 
 .menu .dropdown a:hover {
-  background: rgba(242, 244, 247, 0.08);
+  background: rgba(var(--ink-rgb), 0.08);
   color: var(--ink);
 }
 
@@ -389,6 +428,16 @@ section {
     padding: 8px 2px;
   }
   .lang-toggle button::after {
+    content: "";
+    position: absolute;
+    inset: -6px -4px;
+  }
+  .theme-toggle {
+    position: relative;
+    padding: 8px 4px;
+    margin-left: 0;
+  }
+  .theme-toggle::after {
     content: "";
     position: absolute;
     inset: -6px -4px;
@@ -442,7 +491,7 @@ section {
 
 .about-text .bio + .bio {
   margin-top: 1.4em;
-  color: rgba(242, 244, 247, 0.85);
+  color: rgba(var(--ink-rgb), 0.85);
   text-align: left;
 }
 
@@ -471,7 +520,7 @@ section {
   font-weight: 500;
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: rgba(242, 244, 247, 0.25);
+  text-decoration-color: rgba(var(--ink-rgb), 0.25);
   text-underline-offset: 3px;
   transition: text-decoration-color 0.2s;
 }
@@ -638,6 +687,17 @@ section {
      this rebalances so the BOOK itself sits on the viewport's centerline */
   padding-bottom: clamp(48px, 7svh, 66px);
   overflow-anchor: none; /* flip DOM churn must never nudge page scroll */
+  /* full-bleed to the true viewport edges, same technique as .inspo below —
+     the page-curl scene's background must reach the screen edge even
+     though .page insets everything else */
+  margin-inline: calc(50% - 50vw);
+  /* follows the site theme like everything else — NOTE: every glow/shadow
+     in the sb-* rules below (.sb-cast, .sb-sh, .sb-gl, the dog-ear corner)
+     was hand-tuned against the dark theme's near-black ground; on the
+     light theme they may read as faint or slightly off until those are
+     revisited individually */
+  background: var(--paper);
+  color: var(--ink);
 }
 
 /* downward caret near the bottom of the hero → scrolls to about; it
@@ -693,7 +753,7 @@ section {
   font-weight: 500; /* bold display (Futura Medium) */
   font-size: clamp(56px, 11vw, 118px);
   letter-spacing: var(--track-display);
-  color: #ff7a33;
+  color: #ff7a33; /* dark theme: orange, tuned against the near-black stage */
   filter: blur(6px); /* pushed into the background, out of focus */
   text-align: center;
   line-height: 1;
@@ -706,6 +766,11 @@ section {
   transform: translateY(clamp(-34px, -4.5vw, -18px));
   user-select: none;
   pointer-events: none;
+}
+
+/* light theme: blue instead of orange against the now-white stage */
+:root[data-theme="light"] .hero-name {
+  color: #2563eb;
 }
 
 .hero .sb-wrap {
@@ -722,6 +787,18 @@ section {
   text-transform: uppercase;
   line-height: 2;
   color: var(--ink-soft);
+}
+
+.brand-name {
+  display: inline-block;
+  transition: transform 0.2s var(--ease-out-strong), color 0.2s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brand-name:hover {
+    color: var(--ink);
+    transform: translateY(-2px);
+  }
 }
 
 /* ---------- sketchbook flipbook ---------- */
@@ -1769,7 +1846,7 @@ main.dark .inspo {
   font-size: 15.5px;
   line-height: 1.75;
   letter-spacing: 0.02em;
-  color: rgba(242, 244, 247, 0.82);
+  color: rgba(var(--ink-rgb), 0.82);
   margin-bottom: clamp(40px, 7vh, 80px);
 }
 
@@ -2029,7 +2106,7 @@ main.dark .inspo {
    and started/ended clear of the corner curves */
 .pmodal-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(242, 244, 247, 0.24) transparent;
+  scrollbar-color: rgba(var(--ink-rgb), 0.24) transparent;
 }
 
 .pmodal-scroll::-webkit-scrollbar {
@@ -2042,14 +2119,14 @@ main.dark .inspo {
 }
 
 .pmodal-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(242, 244, 247, 0.24);
+  background-color: rgba(var(--ink-rgb), 0.24);
   border-radius: 999px;
   border: 3px solid transparent;
   background-clip: content-box;
 }
 
 .pmodal-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(242, 244, 247, 0.4);
+  background-color: rgba(var(--ink-rgb), 0.4);
 }
 
 /* full screen is one button away */
@@ -2166,7 +2243,7 @@ main.dark .inspo {
   font-size: 15.5px;
   line-height: 1.75;
   letter-spacing: 0.02em;
-  color: rgba(242, 244, 247, 0.82);
+  color: rgba(var(--ink-rgb), 0.82);
   max-width: 62ch;
 }
 
@@ -2751,7 +2828,7 @@ a.cv-row-link:hover {
   padding-left: 1.1em;
   font-size: 14.5px;
   line-height: 1.6;
-  color: rgba(242, 244, 247, 0.85);
+  color: rgba(var(--ink-rgb), 0.85);
 }
 
 @media (max-width: 640px) {
