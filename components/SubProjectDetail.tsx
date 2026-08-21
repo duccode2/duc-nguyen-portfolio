@@ -92,17 +92,24 @@ export default function SubProjectDetail({ base, backLabel, item }: { base: stri
         </h2>
         <div className="cv-rows">
           {item.pages.length ? (
-            item.pages.map((p) =>
-              p.href ? (
+            item.pages.map((p) => {
+              const label = p.followers ? (
+                <>
+                  {p.name} <span className="cv-row-meta">· {p.followers} followers</span>
+                </>
+              ) : (
+                p.name
+              );
+              return p.href ? (
                 <a key={p.name} href={p.href} target="_blank" rel="noreferrer" className="cv-row-simple cv-row-link">
-                  {p.name}
+                  {label}
                 </a>
               ) : (
                 <p key={p.name} className="cv-row-simple">
-                  {p.name}
+                  {label}
                 </p>
-              )
-            )
+              );
+            })
           ) : (
             <p className="cv-row-simple placeholder">
               <T value={PAGES_PLACEHOLDER} />

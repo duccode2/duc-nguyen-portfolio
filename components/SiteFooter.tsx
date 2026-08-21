@@ -11,11 +11,11 @@ export default function SiteFooter() {
   return (
     <footer className="site-foot">
       <div className="site-foot-lines">
-        <p className="site-foot-c">
-          <T value={site.footer} />
-        </p>
         <p className="site-foot-c site-foot-expertise">{site.footerExpertise}</p>
         <p className="site-foot-c site-foot-copyright">{site.footerCopyright}</p>
+        <p className="site-foot-c site-foot-disclaimer">
+          <T value={site.footerDisclaimer} />
+        </p>
       </div>
       <nav className="site-foot-cols" aria-label="footer">
         <div>

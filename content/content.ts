@@ -20,14 +20,14 @@ export type Bilingual = { en: string; vi: string };
 // ---------- site chrome (every visible string is editable here) ----------
 export const site = {
   name: "Duc Nguyen",
-  footer: {
-    en: "Brand Marketing & Integrated Communications Lead - connecting brand strategy with execution and real business results.",
-    vi: "Brand Marketing & Integrated Communications Lead - kết nối chiến lược thương hiệu với thực thi và kết quả kinh doanh thật.",
-  } as Bilingual,
   // plain strings: identical in both languages (already English terms /
   // a stylized all-caps line), so they don't need a Bilingual wrapper
   footerExpertise: "Brand Strategy · Campaign Execution · Content Direction · AI Workflow",
   footerCopyright: "© 2026 NGUYEN DINH DUC — PERSONAL PORTFOLIO · BRAND MARKETING · CAMPAIGN · CONTENT · AI WORKFLOW",
+  footerDisclaimer: {
+    en: "This site was built end-to-end through AI-assisted development in VS Code — vibe-coded, basically.",
+    vi: "Toàn bộ trang này được xây dựng từ đầu đến cuối với sự hỗ trợ của AI ngay trong VS Code — nói nôm na là 'vibe-coded'.",
+  } as Bilingual,
   nav: { work: "work", play: "more", inspiration: "inspiration" },
   labels: {
     projects: "Projects",
@@ -561,26 +561,128 @@ export const projects: Project[] = [
 export const playProjects: Project[] = [
   {
     slug: "vinfast-emobility",
-    title: { en: "VinFast — E-mobility Social Content", vi: "VinFast — E-mobility Social Content" },
-    year: "2024",
-    tag: { en: "Social Content", vi: "Social Content" },
+    title: { en: "VinFast — Integrated Product Awareness Campaign", vi: "VinFast — Chiến Dịch Truyền Thông Tích Hợp" },
+    year: "2024–2025",
+    tag: { en: "KOL/KOC, Events & Paid Media", vi: "KOL/KOC, Events & Paid Media" },
     body: [
       {
-        en: "As a Brand Marketing Executive, I built the content plan and directly produced short-form visuals and videos for VinFast, translating the spirit of green mobility into a youthful, relatable lifestyle look for social media.",
-        vi: "Trong vai trò Brand Marketing Executive, tôi lên content plan và trực tiếp triển khai visual/video ngắn cho VinFast, chuyển tinh thần di chuyển xanh thành hình ảnh lifestyle trẻ trung, gần gũi trên social.",
+        en: "As Account / Creative Planner / Part-time Brand Executive / Booking, I built and ran an integrated campaign to grow awareness, recall, and interest in VinFast's VF2, VF3, LIMO Green, EVO Grande, EVO 200, and Motio — combining KOL/KOC, lifestyle content, launch events, livestream selling, content production, and Facebook/TikTok ads so each model showed up consistently on social, at events, and in everyday-use situations.",
+        vi: "Trong vai trò Account / Creative Planner / Part-time Brand Executive / Booking, tôi xây dựng và triển khai chiến dịch truyền thông tích hợp nhằm tăng nhận biết, khả năng ghi nhớ và sự quan tâm với các dòng xe VinFast VF2, VF3, LIMO Green, EVO Grande, EVO 200 và Motio — kết hợp KOL/KOC, nội dung lifestyle, sự kiện ra mắt, livestream bán hàng, sản xuất nội dung và quảng cáo Facebook/TikTok để sản phẩm xuất hiện đồng bộ trên mạng xã hội, tại sự kiện và trong đời sống thực tế.",
+      },
+    ],
+    study: [
+      {
+        heading: { en: "Communications Planning", vi: "Điều Phối Kế Hoạch Truyền Thông" },
+        body: [
+          {
+            en: "Owned the overall communications plan for the product line-up: direction per model based on product traits and target audience, a phased rollout from awareness to consideration, coordination across KOL/KOC booking, events, livestream, content, and ads, and budget/timeline management across all parties — adjusting message and format as audience feedback came in.",
+            vi: "Phụ trách kế hoạch truyền thông tổng thể cho danh mục xe: xác định hướng truyền thông theo từng dòng xe dựa trên đặc điểm sản phẩm và khách hàng mục tiêu, lên kế hoạch theo giai đoạn từ tạo nhận biết đến thúc đẩy tìm hiểu, phối hợp booking KOL/KOC, sự kiện, livestream, content và quảng cáo, quản lý ngân sách/tiến độ giữa các bên — điều chỉnh thông điệp và định dạng theo phản hồi thực tế.",
+          },
+        ],
+      },
+      {
+        heading: { en: "KOL/KOC Booking", vi: "Booking Campaign KOL/KOC" },
+        body: [
+          {
+            en: "Sourced and evaluated KOL/KOC by image fit, audience, and engagement, grouped by role (reach, product review, everyday-life content, event/livestream), then handled cost, usage rights, schedule, and creative briefs — favoring real daily-life contexts (commuting, school, city rides, meeting friends, errands, family use) over studio-only shots so each model felt native to the creator's own content style.",
+            vi: "Tìm kiếm, đánh giá KOL/KOC theo hình ảnh, tệp khán giả và tương tác, phân nhóm theo vai trò (tạo độ phủ, review trải nghiệm, content đời thường, sự kiện/livestream), sau đó làm việc chi phí, quyền sử dụng nội dung, lịch đăng và creative brief — ưu tiên bối cảnh đời thực (đi làm, đi học, di chuyển trong thành phố, gặp bạn bè, mua sắm, gia đình) thay vì chỉ chụp studio, để nội dung tự nhiên đúng phong cách từng KOL/KOC.",
+          },
+        ],
+      },
+      {
+        heading: { en: "Launch Events & Livestream Selling", vi: "Sự Kiện Ra Mắt & Livestream Bán Hàng" },
+        body: [
+          {
+            en: "Planned launch events per model (concept, display area, engagement activities) and coordinated MC, KOL/KOC, sales, and technical teams, then repurposed event footage for Facebook/TikTok. Livestream was built as part of the campaign rather than a standalone activity — scripted to cover design, features, and real usage alongside live sales consulting, with content split across hosts and real-time Q&A handling.",
+            vi: "Lên ý tưởng và kế hoạch sự kiện ra mắt theo từng dòng xe (concept, khu trưng bày, hoạt động tương tác), phối hợp MC, KOL/KOC, đội bán hàng và kỹ thuật, sau đó khai thác nội dung sự kiện cho Facebook/TikTok. Livestream được xây dựng như một phần của chiến dịch chứ không tách rời — kịch bản kết hợp giới thiệu thiết kế, tính năng, trải nghiệm sử dụng cùng tư vấn bán hàng trực tiếp, chia nội dung cho người dẫn và xử lý câu hỏi người xem theo thời gian thực.",
+          },
+        ],
+      },
+      {
+        heading: { en: "Paid Media — Facebook & TikTok", vi: "Quảng Cáo Facebook & TikTok" },
+        body: [
+          {
+            en: "Ran paid media behind model intros, KOL/KOC real-experience content, lifestyle videos, event recaps, and livestream cutdowns — phased from reach/views early on toward engagement and consideration, with audience setup, budget allocation, testing, and optimization based on real performance data.",
+            vi: "Triển khai paid media cho video giới thiệu từng dòng xe, nội dung trải nghiệm từ KOL/KOC, video lifestyle, tổng hợp sự kiện và video cắt từ livestream — phân bổ theo giai đoạn, đầu tăng độ phủ/lượt xem, sau ưu tiên tương tác và tìm hiểu sản phẩm, cùng thiết lập đối tượng, phân bổ ngân sách, thử nghiệm và tối ưu theo dữ liệu thực tế.",
+          },
+        ],
+      },
+      {
+        heading: { en: "Content Production", vi: "Content Production" },
+        body: [
+          {
+            en: "Built the core content system behind the whole campaign — big idea and visual direction, a content line per model, scripts for short/experience/intro videos, and platform-specific edits of event footage — so one core theme scaled into brand, KOL/KOC, ads, and livestream content while staying visually consistent.",
+            vi: "Xây dựng hệ thống nội dung gốc cho toàn chiến dịch — ý tưởng chủ đạo, định hướng hình ảnh, tuyến nội dung riêng từng dòng xe, kịch bản video ngắn/trải nghiệm/giới thiệu, và biên tập nội dung sự kiện theo từng nền tảng — để một chủ đề chính triển khai thành nhiều phiên bản cho kênh thương hiệu, KOL/KOC, quảng cáo và livestream mà vẫn nhất quán hình ảnh.",
+          },
+        ],
+      },
+      {
+        heading: { en: "Skills Applied", vi: "Kỹ Năng Áp Dụng" },
+        body: [
+          {
+            en: "Integrated Marketing Communications; campaign planning & coordination; KOL/KOC research, booking & management; creative brief development; content strategy & production; lifestyle content direction; event planning & on-site coordination; livestream planning & production; Facebook & TikTok ads; paid media optimization; social media management; campaign performance tracking; vendor & stakeholder management.",
+            vi: "Integrated Marketing Communications; lên kế hoạch & điều phối chiến dịch; tìm kiếm, booking & quản lý KOL/KOC; xây dựng creative brief; chiến lược & sản xuất nội dung; định hướng content lifestyle; lên kế hoạch & điều phối sự kiện; lên kế hoạch & sản xuất livestream; quảng cáo Facebook & TikTok; tối ưu paid media; quản lý mạng xã hội; theo dõi hiệu quả chiến dịch; quản lý nhà cung cấp & các bên liên quan.",
+          },
+        ],
       },
     ],
     images: playImgs("vinfast-emobility", 5, ["webp", "webp", "webp", "webp", "webp"]),
   },
   {
     slug: "pho-de-nhat",
-    title: { en: "Pho De Nhat — Heritage Recipe Storytelling", vi: "Phở Đệ Nhất — Bí quyết gia truyền" },
-    year: "2023",
-    tag: { en: "Campaign Content", vi: "Campaign Content" },
+    title: { en: "Pho De Nhat — Heritage Recipe Campaign", vi: "Phở Đệ Nhất — Chiến Dịch Bí Quyết Gia Truyền" },
+    year: "2023–2024",
+    tag: { en: "Content, KOC/KOL & Short Video", vi: "Content, KOC/KOL & Short Video" },
     body: [
       {
-        en: "As a Brand Marketing Executive, I planned and executed campaign content for Pho De Nhat: key message, Facebook, TikTok, KOL/KOC, key visual, and video built around the 'Heritage Recipe' story.",
-        vi: 'Trong vai trò Brand Marketing Executive, tôi lập kế hoạch và thực thi campaign content cho Phở Đệ Nhất: key message, Facebook, TikTok, KOL/KOC, key visual và video xoay quanh câu chuyện "Bí quyết gia truyền".',
+        en: "As Account / Creative Planner / Part-time Brand Executive / Booking, I covered Content Writer, KOC/KOL Booking, and Short Video Content Direction on this campaign — built around Pho De Nhat's \"Heritage Recipe\" story (\"15 years selling pho\", 12-hour bone broth) and anchored by the brand's flagship store opening in Hanoi's Old Quarter (10 Ly Thai To, Hoan Kiem — 13/6/2024).",
+        vi: 'Trong vai trò Account / Creative Planner / Part-time Brand Executive / Booking, tôi phụ trách Content Writer, Booking KOC/KOL và Short Video Content Direction trong chiến dịch này — xoay quanh câu chuyện "Bí quyết gia truyền" của Phở Đệ Nhất ("15 năm bán phở", hầm xương 12 tiếng), lấy mốc khai trương cửa hàng flagship tại Phố Cổ Hà Nội (số 10 Lý Thái Tổ, Hoàn Kiếm — 13/6/2024) làm trọng tâm.',
+      },
+    ],
+    study: [
+      {
+        heading: { en: "Content Writer", vi: "Content Writer" },
+        body: [
+          {
+            en: "Wrote the key message and caption system carrying the \"Heritage Recipe\" story across Facebook and TikTok — the 15-years-selling-pho claim, the 12-hour bone broth process, and the grand-opening announcement copy (\"Hà Nội ơi!!! Phở Đệ Nhất khai trương\").",
+            vi: 'Viết key message và hệ thống caption mang câu chuyện "Bí quyết gia truyền" xuyên suốt Facebook và TikTok — claim "15 năm bán phở", quy trình hầm xương 12 tiếng, và copy thông báo khai trương ("Hà Nội ơi!!! Phở Đệ Nhất khai trương").',
+          },
+          {
+            en: "Wrote copy tying the restaurant campaign to Pho De Nhat's Acecook-partnered instant noodle line (Phở Bò, Phở Gà), so the same heritage story worked across both the dine-in and retail sides of the brand.",
+            vi: "Viết nội dung kết nối chiến dịch tại quán với dòng sản phẩm mì ăn liền hợp tác Acecook (Phở Bò, Phở Gà), để cùng một câu chuyện bí quyết gia truyền chạy xuyên suốt cả mảng tại quán lẫn retail.",
+          },
+        ],
+      },
+      {
+        heading: { en: "KOC/KOL Booking", vi: "Booking KOC/KOL" },
+        body: [
+          {
+            en: "Sourced and booked KOC/KOL for the grand-opening key visual and launch content, briefing talent on the heritage-recipe angle so their content stayed on-message rather than generic restaurant reviews.",
+            vi: "Tìm kiếm và booking KOC/KOL cho key visual khai trương và content ra mắt, brief talent theo đúng góc độ bí quyết gia truyền để nội dung không rơi vào dạng review quán ăn chung chung.",
+          },
+          {
+            en: "Coordinated KOC visits and check-ins around the Old Quarter opening day itself to generate authentic, on-the-ground content alongside the produced key visual.",
+            vi: "Điều phối lịch KOC ghé quán và check-in quanh ngày khai trương tại Phố Cổ để có thêm content thực tế, chân thực song song với key visual đã sản xuất.",
+          },
+        ],
+      },
+      {
+        heading: { en: "Short Video Content Direction", vi: "Short Video Content Direction" },
+        body: [
+          {
+            en: "Directed short-form video for TikTok and Facebook around the opening and the 12-hour broth process — framing the kitchen/broth-making process as content, not just the finished bowl, to back up the heritage claim with something viewers could actually see.",
+            vi: "Định hướng video ngắn cho TikTok và Facebook xoay quanh sự kiện khai trương và quy trình hầm xương 12 tiếng — đưa cảnh bếp/nấu nước dùng vào content thay vì chỉ quay tô phở thành phẩm, để chứng minh claim bí quyết gia truyền bằng hình ảnh thật.",
+          },
+        ],
+      },
+      {
+        heading: { en: "Skills Applied", vi: "Kỹ Năng Áp Dụng" },
+        body: [
+          {
+            en: "Copywriting & key message development, KOC/KOL sourcing and briefing, short-form video content direction, and campaign coordination tying a physical store opening to ongoing social content.",
+            vi: "Copywriting & xây dựng key message, tìm kiếm và brief KOC/KOL, định hướng content video ngắn, và điều phối chiến dịch kết nối sự kiện khai trương thực tế với content social duy trì sau đó.",
+          },
+        ],
       },
     ],
     images: playImgs("pho-de-nhat", 5, ["webp", "webp", "webp", "webp", "webp"]),
@@ -592,8 +694,8 @@ export const playProjects: Project[] = [
     tag: { en: "Social Content Campaign", vi: "Social Content Campaign" },
     body: [
       {
-        en: "As a Brand Marketing Executive, I managed both the Facebook and TikTok channels for Dalat Hasfarm across 2023–2024, responsible for content direction and production — short video, TikTok content, and Facebook content — to grow brand awareness.",
-        vi: "Trong vai trò Brand Marketing Executive, tôi quản lý cả 2 kênh Facebook và TikTok của Dalat Hasfarm trong giai đoạn 2023–2024, chịu trách nhiệm định hướng và sản xuất nội dung — short video, content TikTok và content Facebook — nhằm tăng độ nhận diện thương hiệu.",
+        en: "As Account / Media Production / Part-time Brand Executive, I managed both the Facebook and TikTok channels for Dalat Hasfarm across 2023–2024, responsible for content direction and production — short video, TikTok content, and Facebook content — to grow brand awareness.",
+        vi: "Trong vai trò Account / Media Production / Part-time Brand Executive, tôi quản lý cả 2 kênh Facebook và TikTok của Dalat Hasfarm trong giai đoạn 2023–2024, chịu trách nhiệm định hướng và sản xuất nội dung — short video, content TikTok và content Facebook — nhằm tăng độ nhận diện thương hiệu.",
       },
     ],
     study: [
@@ -643,8 +745,8 @@ export const playProjects: Project[] = [
     tag: { en: "Video Campaign", vi: "Video Campaign" },
     body: [
       {
-        en: "As a Brand Marketing Executive, I planned production around the sale calendar and directly handled footage, voice-over, versioning, brand guidelines, and deadlines for Lazada's advertising videos.",
-        vi: "Trong vai trò Brand Marketing Executive, tôi lập kế hoạch sản xuất theo lịch sale và trực tiếp xử lý footage, voice-over, version, brand guideline cùng deadline cho video quảng cáo Lazada.",
+        en: "As Account / Media Production / PM, I planned production around the sale calendar and directly handled footage, voice-over, versioning, brand guidelines, and deadlines for Lazada's advertising videos.",
+        vi: "Trong vai trò Account / Media Production / PM, tôi lập kế hoạch sản xuất theo lịch sale và trực tiếp xử lý footage, voice-over, version, brand guideline cùng deadline cho video quảng cáo Lazada.",
       },
     ],
     images: playImgs("lazada-sale-video", 5, ["webp"]),
@@ -821,7 +923,7 @@ export type SubProject = {
   title: Bilingual;
   overview: Bilingual;
   role: Bilingual;
-  pages: { name: string; href?: string }[]; // page/brand names worked with — fill in directly
+  pages: { name: string; href?: string; followers?: string }[]; // page/brand names worked with — fill in directly
   results: Bilingual[];
   posts: { title: Bilingual; href?: string }[];
   thumb: string;
@@ -873,17 +975,17 @@ export const subProjects: SubProject[] = [
       vi: "Content Creator, Content Writer & Content Direction",
     },
     pages: [
-      { name: "Kalite Việt Nam", href: "https://www.facebook.com/kalite.vn/" },
-      { name: "Unie Việt Nam", href: "https://www.facebook.com/unievietnam/" },
-      { name: "Bell Home - Tiện Ích Mọi Nhà", href: "https://www.facebook.com/bellhomevietnam.vn/" },
-      { name: "Dalat Hasfarm", href: "https://www.facebook.com/hoatuoi.dalathasfarm/" },
-      { name: "Palmolive Vietnam", href: "https://www.facebook.com/p/Palmolive-Vietnam-100065602415421/" },
-      { name: "Colgate Vietnam", href: "https://www.facebook.com/VnColgate/" },
+      { name: "Kalite Việt Nam", href: "https://www.facebook.com/kalite.vn/", followers: "101.942" },
+      { name: "Unie Việt Nam", href: "https://www.facebook.com/unievietnam/", followers: "89.455" },
+      { name: "Bell Home - Tiện Ích Mọi Nhà", href: "https://www.facebook.com/bellhomevietnam.vn/", followers: "702" },
+      { name: "Dalat Hasfarm", href: "https://www.facebook.com/hoatuoi.dalathasfarm/", followers: "567.945" },
+      { name: "Palmolive Vietnam", href: "https://www.facebook.com/p/Palmolive-Vietnam-100065602415421/", followers: "8.483" },
+      { name: "Colgate Vietnam", href: "https://www.facebook.com/VnColgate/", followers: "114.732" },
       { name: "Ladi Homestay", href: "https://www.facebook.com/ladihomestay" },
       { name: "Vincom", href: "https://www.facebook.com/vincom.com.vn/" },
       { name: "Vinhomes Vũ Yên", href: "https://www.facebook.com/vinhomesvuyen/" },
-      { name: "Làng Nuôi Biển Vân Đồn", href: "https://www.facebook.com/LangNuoiBienVanDon" },
-      { name: "Hasuta", href: "https://www.facebook.com/Hasuta.com.vn" },
+      { name: "Làng Nuôi Biển Vân Đồn", href: "https://www.facebook.com/LangNuoiBienVanDon", followers: "323" },
+      { name: "Hasuta", href: "https://www.facebook.com/Hasuta.com.vn", followers: "18.982" },
       { name: "Cooken Agency", href: "https://www.facebook.com/cookenvietnam/" },
       { name: "Vinhomes Global Gate Hạ Long", href: "https://www.facebook.com/vhgghalong.official" },
     ],
@@ -958,7 +1060,21 @@ export const subProjects: SubProject[] = [
       vi: "Phát triển ý tưởng và kịch bản video ngắn cho TikTok, từ hook đến CTA, phù hợp với đối tượng khán giả của từng thương hiệu.",
     },
     role: { en: "Content Planner & Scriptwriter", vi: "Content Planner & Scriptwriter" },
-    pages: [],
+    pages: [
+      { name: "Palmolive Vietnam", href: "https://www.tiktok.com/@palmolivevn", followers: "39.603" },
+      { name: "Colgate Vietnam", href: "https://www.tiktok.com/@colgatevietnam", followers: "253.042" },
+      { name: "Unie-Kalite Vietnam", href: "https://www.tiktok.com/@unie.official", followers: "24.248" },
+      { name: "Bell Home - Bán Hàng Tận Gốc", href: "https://www.tiktok.com/@bellhomechinhhang", followers: "12.400" },
+      { name: "Unie Xin Chào", href: "https://www.tiktok.com/@unie.kalite.xinchao", followers: "2.640" },
+      { name: "Remmy Collection", href: "https://www.tiktok.com/@monsieur_rem", followers: "140.414" },
+      { name: "Nguyễn Hằng Official", href: "https://www.tiktok.com/@nguyenhang.venus", followers: "77.381" },
+      { name: "Dalat Hasfarm", href: "https://www.tiktok.com/@dalathasfarmofficial", followers: "55.856" },
+      { name: "VPBank", href: "https://www.tiktok.com/@vipidilam", followers: "62.355" },
+      { name: "SeABank", href: "https://www.tiktok.com/@seabankofficial", followers: "577.452" },
+      { name: "Vincom", href: "https://www.tiktok.com/@vincom.com.vn", followers: "198.261" },
+      { name: "Vinhomes Golden City", href: "https://www.tiktok.com/@goldencity.vinhomes.vn", followers: "2.545" },
+      { name: "Vinhomes Royal Island", href: "https://www.tiktok.com/@vhmroyalisland", followers: "2.130" },
+    ],
     results: emptyResults,
     posts: emptyPosts,
     thumb: "/photos/05-social-content/02-tiktok/cover.webp",
@@ -1073,6 +1189,7 @@ export const subProjects: SubProject[] = [
       { name: "Kalite Official Store", href: "https://shopee.vn/kalite_official_store" },
       { name: "BellHome Chính Hãng", href: "https://shopee.vn/dkonighome" },
       { name: "BellHome - Bán Hàng Tận Gốc", href: "https://shopee.vn/dkonigbeauty" },
+      { name: "Catier Pet Shop", href: "https://shopee.vn/catierpetshop" },
     ],
     results: emptyResults,
     posts: emptyPosts,
@@ -1117,6 +1234,16 @@ export const subProjects: SubProject[] = [
         brief: {
           en: "Product listing copy for Bell Home's factory-direct shop on Shopee.",
           vi: "Nội dung mô tả sản phẩm cho shop bán hàng tận gốc của Bell Home trên Shopee.",
+        },
+      },
+      {
+        client: "Catier Pet Shop",
+        href: "https://shopee.vn/catierpetshop",
+        cover: pic("/photos/05-social-content/04-shopee/case-studies/05-catier/cover.webp"),
+        role: { en: "E-commerce Content Writer", vi: "E-commerce Content Writer" },
+        brief: {
+          en: "Product listing copy for Catier's fresh pet food shop on Shopee.",
+          vi: "Nội dung mô tả sản phẩm cho shop đồ ăn tươi thú cưng của Catier trên Shopee.",
         },
       },
     ],
